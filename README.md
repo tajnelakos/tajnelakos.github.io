@@ -13,7 +13,7 @@ The work it shows lives in two other repos, served under the same domain:
 
 `index.html` is one self-contained file, built from `src/`:
 
-- `src/work.py`: the project grid, one row per card. `P` points to the Seekridge assets, `PH` to the PriceHubble work.
+- `src/work.py`: the project grid, one row per card; the "At PriceHubble" group holds the website and the Seed → Signal → Sell deck. `P` points to the Seekridge assets, `PH` to the PriceHubble work.
 - `src/body.html`, `src/v2.css`: the page layout and styles.
 - `src/shots/`: screenshots of the Seekridge assets, embedded in the page. PriceHubble shots are full URLs and load from the pricehubble-work repo, so no PriceHubble file lives here.
 
