@@ -28,9 +28,13 @@ for num, name, sub, rows in GROUPS:
         tall = " is-tall" if r.get("tall") else ""
         play = f'<span class="card__play">{PLAY}</span>' if r.get("video") else ""
         note = f'<span>{h.escape(r["stat_note"])}</span>' if r["stat_note"] else ""
+        t = r.get("tag")
+        tag = ('<span class="card__tag is-real">Real work at PriceHubble</span>' if t == "PriceHubble"
+               else '<span class="card__tag is-real">My real process, Seekridge example</span>' if t == "real-process"
+               else '<span class="card__tag">Rebuilt for Seekridge</span>')
         cards.append(
             f'<button class="card rv" type="button" data-i="{i}" data-g="{num}" aria-label="Open {h.escape(r["title"])}">'
-            f'<span class="card__cover ui-card{tall}"><img data-k="{cover}" alt="">{play}</span>'
+            f'<span class="card__cover ui-card{tall}"><img data-k="{cover}" alt="">{play}{tag}</span>'
             f'<span class="card__cat">{h.escape(name)}</span>'
             f'<span class="card__title">{h.escape(r["title"])}</span>'
             f'<span class="card__line">{h.escape(r["line"])}</span>'
