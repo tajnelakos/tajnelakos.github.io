@@ -16,6 +16,11 @@ GROUPS = [
          stat="64 sec", stat_note="", open=True, video=True,
          note="Built scene by scene from the video design system with Claude, then rendered to video. No agency, no video editor.",
          shots=[], links=[("See the video system ↗", P + "knowledge-base/video-design-system/preview.html")]),
+    dict(title="Packaging and pricing", line="Three packages for banks of every size, priced by customers covered, not seats. Plus the full internal matrix.",
+         stat="3 packages", stat_note="from €20k a year, illustrative",
+         note="A short deck for buyers, and the longer spreadsheet sales, product and customer success work from. Every packaging choice traces back to the win/loss interviews.",
+         shots=[("pkg-1", "Three packages, priced per year"), ("pkg-2", "What's in each package"), ("pkg-3", "Why it's packaged this way"), ("pkg-4", "The full packaging matrix, in Excel")],
+         links=[("Open the slides ↗", P + "marketing-assets/packaging/seekridge-packages.html"), ("Download the PDF ↗", P + "marketing-assets/packaging/seekridge-packages.pdf"), ("Download the matrix (Excel) ↗", P + "marketing-assets/packaging/seekridge-packaging-matrix.xlsx")]),
   ]),
   ("02", "Market and customer insights", "Win/loss, call and campaign analysis", [
     dict(title="Win/loss analysis", line="Quarterly win/loss reports from CRM data and buyer interviews, built with a Claude skill.",
