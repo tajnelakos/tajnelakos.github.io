@@ -184,6 +184,9 @@ p { margin: 0; }
 .repo { margin-top: 80px; background: var(--ink); color: #C4C9CE; border-radius: 22px; padding: 52px; display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
 .repo h3 { color: #fff; font-size: 38px; font-weight: 500; margin-bottom: 14px; }
 .repo p { font-size: 16.5px; margin-bottom: 26px; }
+.repo p.repo__more { font-size: 15px; margin-top: -12px; }
+.repo p.repo__more a { color: #fff; text-decoration: underline; text-decoration-color: rgba(255,255,255,.4); text-underline-offset: 3px; }
+.repo p.repo__more a:hover { text-decoration-color: #fff; }
 .repo .btn { background: #fff; color: var(--ink); border-color: #fff; }
 .repo .btn:hover { background: var(--grey); }
 .repo pre { margin: 0; background: #1F2123; border-radius: 14px; padding: 24px; font: 13.5px/1.7 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: #C4C9CE; overflow-x: auto; }
