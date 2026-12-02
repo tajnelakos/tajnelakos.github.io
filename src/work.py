@@ -60,7 +60,7 @@ GROUPS = [
     dict(tag="PriceHubble", title="ROI calculator: Underwriting Solution", line="The business case sales fill in live with a bank: cost savings per loan, net savings after the licence, first-year ROI and the extra revenue.",
          stat="3400%", stat_note="first-year ROI in the example",
          note="Sales change the input cells together with the client and every number updates.",
-         shots=[(PH + "roi-calculator/shots/roi-1.jpg", "Cost savings, licence and first-year ROI"), (PH + "roi-calculator/shots/roi-2.jpg", "Additional revenue from more approvals")],
+         shots=[(PH + "roi-calculator/shots/roi-1.jpg?v=2", "Cost savings, licence and first-year ROI"), (PH + "roi-calculator/shots/roi-2.jpg?v=2", "Additional revenue from more approvals")],
          links=[("Try the calculator ↗", PH + "roi-calculator/")]),
     dict(title="Sales deck", line="A first-meeting deck for heads of retail banking, built by a Claude skill from an outline.",
          stat="14 slides", stat_note="plus 5 alternatives", note="",
