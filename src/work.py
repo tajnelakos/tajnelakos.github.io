@@ -22,7 +22,7 @@ GROUPS = [
          shots=[("pkg-1", "Three packages, priced per year"), ("pkg-2", "What's in each package"), ("pkg-3", "Why it's packaged this way"), ("pkg-4", "The full packaging matrix, in Excel")],
          links=[("Open the slides ↗", P + "marketing-assets/packaging/seekridge-packages.html"), ("Download the PDF ↗", P + "marketing-assets/packaging/seekridge-packages.pdf"), ("Download the matrix (Excel) ↗", P + "marketing-assets/packaging/seekridge-packaging-matrix.xlsx")]),
   ]),
-  ("02", "Market and customer insights", "Win/loss, call and campaign analysis", [
+  ("02", "Market and customer insights", "Win/loss and call analysis", [
     dict(title="Win/loss analysis", line="Quarterly win/loss reports from CRM data and buyer interviews, built with a Claude skill.",
          stat="4 quarters", stat_note="100 deals, 30 buyer interviews",
          note="Each quarter gets its own findings and recommendations, from the CRM and from talking to the people who made the decision. A summary shows what keeps coming back across the year.",
@@ -33,11 +33,6 @@ GROUPS = [
          note="One skill reads every call the same way (concerns, competitors, buying moments), then the rollup shows what keeps coming up and what other teams need to hear.",
          shots=[("calls-1", "Sales call analysis: overview"), ("calls-2", "What's new: findings for other teams")],
          links=[("Open the full rollup ↗", P + "knowledge-base/sales-call-analysis/call-analysis-summary.html"), ("Read the skill ↗", G + "/blob/main/knowledge-base/sales-call-analysis/skill.md")]),
-    dict(title="Email campaign analysis", line="Two persona email sequences, A/B tested and analysed step by step.",
-         stat="500 contacts", stat_note="50 meetings booked",
-         note="Two sequences, two variants each, and an honest look at what got people to book a meeting.",
-         shots=[("campaigns-1", "Email campaign analysis: overview"), ("campaigns-2", "Which subject lines won")],
-         links=[("Open the full analysis ↗", P + "marketing-assets/persona-email-sequence/campaign-performance-analysis.html"), ("Read the skill ↗", G + "/blob/main/marketing-assets/persona-email-sequence/skill.md")]),
   ]),
   ("03", "Competitive intelligence", "Competitor tracking and battlecards", [
     dict(title="Competitor analysis", line="The setup I run in my current role, rebuilt for three regions and researched in Claude.",
