@@ -1,6 +1,6 @@
 """Build the portfolio front page (index.html, served at akostajnel.com) as one self-contained file.
 Projects come from src/work.py. Seekridge screenshots are embedded from src/shots; shots given as a full
-URL (the PriceHubble work, served from the pricehubble-work repo) are loaded from that URL instead.
+URL (the PriceHubble work, served from the ph-work repo) are loaded from that URL instead.
 Run from the repo root: python src/build.py"""
 import base64, html as h, json, pathlib, sys
 HERE = pathlib.Path(__file__).resolve().parent
@@ -14,7 +14,7 @@ PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/
 def uri(path):
     return "data:image/jpeg;base64," + base64.b64encode(path.read_bytes()).decode()
 
-img = {"poster": uri(HERE / "film-poster.jpg")}
+img = {}
 projects, cards, filters = [], [], ['<button class="filter is-on" type="button" data-g="all" aria-pressed="true">All</button>']
 n_real = sum(1 for g in GROUPS for r in g[3] if r.get("tag") == "PriceHubble")
 filters.append(f'<button class="filter is-real" type="button" data-g="real" aria-pressed="false">Real work at PriceHubble<small>{n_real}</small></button>')
@@ -24,11 +24,13 @@ for num, name, sub, rows in GROUPS:
     rows = sorted(rows, key=lambda r: 0 if r.get("tag") in ("PriceHubble", "real-process") else 1)
     for r in rows:
         i = len(projects)
+        if r.get("video"):
+            img[r["poster"]] = r["poster"]
         for f, _ in r["shots"]:
             img[f] = f if f.startswith("http") else uri(HERE / "shots" / (f + ".jpg"))
         projects.append(dict(cat=name, title=r["title"], line=r["line"], stat=r["stat"], note=r["stat_note"],
-                             video=bool(r.get("video")), tall=bool(r.get("tall")), shots=r["shots"], links=r["links"]))
-        cover = "poster" if r.get("video") else r["shots"][0][0]
+                             video=r.get("video") or "", poster=r.get("poster", ""), tall=bool(r.get("tall")), shots=r["shots"], links=r["links"]))
+        cover = r["poster"] if r.get("video") else r["shots"][0][0]
         tall = " is-tall" if r.get("tall") else ""
         play = f'<span class="card__play">{PLAY}</span>' if r.get("video") else ""
         note = f'<span>{h.escape(r["stat_note"])}</span>' if r["stat_note"] else ""
