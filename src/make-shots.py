@@ -36,9 +36,6 @@ SHOTS = {
   "onepager-2": ("marketing-assets/one-pager-builder/one-pager-retail-banking.html", "Call before", 1000, 1300),
   "trifold-1": ("knowledge-base/flyer-design-system/examples/trifold-retail-banks.html", None, 1280, 900),
   "review-1": ("knowledge-base/flyer-design-system/examples/one-pager-review-pack.html", None, 1000, 1300),
-  "carousel-1": ("knowledge-base/linkedin-carousels/gallery.html", "Moment explainer", 1280, 640),
-  "carousel-2": ("knowledge-base/linkedin-carousels/gallery.html", "Proof in numbers", 1280, 640),
-  "carousel-3": ("knowledge-base/linkedin-carousels/gallery.html", "Feature launch", 1280, 640),
   "ds-web": ("knowledge-base/design-system/components.html", None, 1280, 820),
   "ds-video": ("knowledge-base/video-design-system/preview.html", None, 1280, 820),
 }
