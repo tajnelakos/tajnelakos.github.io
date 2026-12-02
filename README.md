@@ -29,4 +29,6 @@ Refresh the Seekridge screenshots from a checkout of the Seekridge repo:
 SEEKRIDGE=../akos-tajnel-claude-assets python src/make-shots.py [shot names]
 ```
 
+`launch-process/` is my product launch process as its own page (akostajnel.com/launch-process/), in the same look as the front page. The Seekridge repo keeps a Seekridge-branded version alongside the Claude skill.
+
 `v2/` redirects the old /v2 address to the front page.

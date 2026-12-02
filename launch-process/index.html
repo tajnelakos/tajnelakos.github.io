@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My product launch process · Akos Tajnel</title>
+<meta name="description" content="The five stages I take every product launch through, from shaping the product to measuring it: Define, Prove, Enable, Launch, Learn.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root { --ink: #121314; --text: #4A5258; --muted: #7B848B; --line: #E1E4E7; --grey: #F0F1F3; --paper: #FFFFFF; --accent: #C2410C;
+          --serif: "Cormorant Garamond", Georgia, serif; --sans: "Inter", system-ui, sans-serif; --r: 16px;
+          --shadow: 0 1px 2px rgba(18,19,20,.04), 0 10px 26px rgba(18,19,20,.07); }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 24px; }
+  body { margin: 0; font-family: var(--sans); color: var(--text); background: var(--paper); font-size: 16.5px; line-height: 1.65; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
+  h1, h2, h3 { margin: 0; color: var(--ink); font-family: var(--serif); font-weight: 600; letter-spacing: -0.01em; line-height: 1.1; }
+  p { margin: 0; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 32px; }
+
+  .top { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 26px 0; }
+  .name { font-family: var(--serif); font-size: 22px; font-weight: 700; color: var(--ink); text-decoration: none; }
+  .back { font-size: 14px; color: var(--muted); text-decoration: none; }
+  .back:hover { color: var(--ink); }
+
+  .hero { padding: 40px 0 56px; border-bottom: 1px solid var(--line); }
+  .eyebrow { font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin: 0 0 14px; }
+  h1 { font-size: clamp(40px, 6vw, 68px); max-width: 18ch; }
+  .lede { max-width: 640px; margin: 22px 0 0; font-size: 18.5px; color: var(--text); }
+  .facts { display: flex; flex-wrap: wrap; gap: 10px; margin: 28px 0 0; padding: 0; list-style: none; }
+  .facts li { padding: 7px 15px; border-radius: 999px; background: var(--grey); font-size: 14px; color: var(--ink); }
+  .facts b { font-weight: 600; }
+
+  section { padding: 64px 0; border-bottom: 1px solid var(--line); }
+  .kicker { font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 0 0 10px; }
+  h2 { font-size: clamp(32px, 4vw, 44px); }
+  .sub { max-width: 640px; margin: 14px 0 0; }
+
+  .brief { margin: 32px 0 0; padding: 18px 22px; border-radius: var(--r); background: var(--grey); font-size: 15.5px; }
+  .brief b { color: var(--ink); }
+  .flow { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; margin: 20px 0 0; padding: 0; list-style: none; counter-reset: st; }
+  .flow li { position: relative; padding: 20px 18px; border: 1px solid var(--line); border-radius: var(--r); box-shadow: var(--shadow); background: var(--paper); }
+  .flow li a { text-decoration: none; display: block; }
+  .flow .n { font-family: var(--serif); font-size: 34px; font-weight: 700; color: var(--accent); line-height: 1; }
+  .flow h3 { font-size: 24px; margin: 10px 0 4px; }
+  .flow p { font-size: 14.5px; line-height: 1.5; }
+  .loop { margin: 16px 0 0; font-size: 15px; color: var(--muted); }
+
+  .stage { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 40px; }
+  .stage .n { font-family: var(--serif); font-size: 76px; font-weight: 700; color: var(--accent); line-height: .9; }
+  .stage h2 { margin-top: 8px; }
+  .stage .goal { margin: 12px 0 0; font-size: 15.5px; }
+  .steps { margin: 0; padding: 0; list-style: none; display: grid; gap: 12px; }
+  .steps li { padding: 18px 22px; border: 1px solid var(--line); border-radius: var(--r); background: var(--paper); box-shadow: var(--shadow); }
+  .steps b { display: block; color: var(--ink); font-weight: 600; margin: 0 0 3px; }
+
+  .ready { margin: 16px 0 0; border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; box-shadow: var(--shadow); }
+  .ready header { display: flex; justify-content: space-between; gap: 12px; padding: 14px 20px; background: var(--grey); font-size: 14px; color: var(--ink); font-weight: 600; }
+  .ready header span { font-weight: 400; color: var(--muted); }
+  .ready table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+  .ready th, .ready td { padding: 11px 20px; text-align: left; border-top: 1px solid var(--line); }
+  .ready th { font-weight: 600; color: var(--ink); }
+  .pill { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 13px; font-weight: 500; }
+  .ok { background: #E6F4EA; color: #1E6B34; } .part { background: #FFF1D6; color: #8A5A00; } .no { background: #FBE4E0; color: #9B2C1A; }
+  .ready p { padding: 12px 20px 16px; font-size: 14px; border-top: 1px solid var(--line); }
+
+  .learn { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .learn div { padding: 20px 22px; border: 1px solid var(--line); border-radius: var(--r); box-shadow: var(--shadow); }
+  .learn h3 { font-size: 24px; margin: 0 0 2px; }
+  .learn .when { font-size: 13px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); margin: 0 0 10px; }
+  .learn ul { margin: 0; padding-left: 18px; }
+  .learn li { margin: 4px 0; }
+  .close { margin: 16px 0 0; padding: 16px 22px; border-left: 3px solid var(--accent); background: var(--grey); border-radius: 0 var(--r) var(--r) 0; color: var(--ink); }
+
+  footer { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; padding: 32px 0 56px; font-size: 14px; color: var(--muted); }
+  footer a { color: var(--ink); }
+
+  @media (max-width: 860px) {
+    .flow { grid-template-columns: 1fr 1fr; }
+    .stage { grid-template-columns: 1fr; gap: 20px; }
+    .stage .n { font-size: 56px; }
+    .learn { grid-template-columns: 1fr; }
+    .wrap { padding: 0 20px; }
+  }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top"><a class="name" href="https://akostajnel.com/">Akos Tajnel</a><a class="back" href="https://akostajnel.com/#work">← Back to my work</a></div>
+
+    <header class="hero">
+      <p class="eyebrow">Product marketing · Launch process</p>
+      <h1>From shaping the product to measuring it, in five stages</h1>
+      <p class="lede">This is how I take every launch through, from a new product to a feature release. One messaging master feeds every asset. Demos are checked per market before sales shows them. And success is defined before launch, so the feedback has something to measure against.</p>
+      <ul class="facts"><li><b>5</b> stages</li><li><b>14</b> steps</li><li><b>1</b> messaging master</li><li>KPIs set <b>before</b> launch</li><li>Used for <b>6</b> real launches</li></ul>
+    </header>
+
+    <section>
+      <p class="kicker">The flow</p>
+      <h2>Each stage produces what the next one needs</h2>
+      <p class="sub">The order is fixed, the timing isn't. A new product and a feature release move at different speeds, but neither skips a stage.</p>
+      <p class="brief"><b>Before stage 1:</b> a one-page launch brief. What changes and for whom, the launch size (which sets the launch kit), the story, the name, commercials and timing, and who decides.</p>
+      <ol class="flow">
+        <li><a href="#define"><span class="n">1</span><h3>Define</h3><p>Product, message, names and price</p></a></li>
+        <li><a href="#prove"><span class="n">2</span><h3>Prove</h3><p>Pilot, KPIs and demos that work</p></a></li>
+        <li><a href="#enable"><span class="n">3</span><h3>Enable</h3><p>Sales, CSMs and support</p></a></li>
+        <li><a href="#launch"><span class="n">4</span><h3>Launch</h3><p>Web, press, users and events</p></a></li>
+        <li><a href="#learn"><span class="n">5</span><h3>Learn</h3><p>Feedback against the KPIs</p></a></li>
+      </ol>
+      <p class="loop">↺ What comes back shapes the next release.</p>
+    </section>
+
+    <section id="define" class="stage">
+      <div><span class="n">01</span><h2>Define</h2><p class="goal">Settle what the product is, what it's called and what it costs before a single asset is made.</p></div>
+      <ul class="steps">
+        <li><b>Shape the product</b>Critique features with product and ground them in real use cases for each target segment.</li>
+        <li><b>Write the messaging master</b>One source document sets the tagline, core premise, headlines, outcomes and the main illustration that every asset reuses.</li>
+        <li><b>Name and position</b>Lock solution and feature names and apply the copy rules.</li>
+        <li><b>Package and price</b>Set up the tiers, market price lists and the CRM, plus an upsell path for existing customers: which upgrade or add-on the launch creates for them.</li>
+      </ul>
+    </section>
+
+    <section id="prove" class="stage">
+      <div><span class="n">02</span><h2>Prove</h2><p class="goal">Find out what works with real customers and real data, and agree what success looks like.</p></div>
+      <div>
+        <ul class="steps">
+          <li><b>Early product pilot</b>Test the product with one or two existing customers before launch.</li>
+          <li><b>Set launch KPIs</b>Agree targets with product and sales, for example adoption, demo requests and pipeline, so feedback is measured against them.</li>
+          <li><b>Build and check market demos</b>Build a demo for each market and segment with local data and language, then rate each one, so we know what sales can show and claim before they use it.</li>
+        </ul>
+        <div class="ready">
+          <header>Demo readiness, by market and segment <span>Illustrative</span></header>
+          <table>
+            <tr><th>Market</th><th>Segment A</th><th>Segment B</th><th>Segment C</th></tr>
+            <tr><td>Market 1</td><td><span class="pill ok">Ready</span></td><td><span class="pill ok">Ready</span></td><td><span class="pill part">Partial</span></td></tr>
+            <tr><td>Market 2</td><td><span class="pill ok">Ready</span></td><td><span class="pill part">Partial</span></td><td><span class="pill no">Not ready</span></td></tr>
+            <tr><td>Market 3</td><td><span class="pill part">Partial</span></td><td><span class="pill no">Not ready</span></td><td><span class="pill no">Not ready</span></td></tr>
+          </table>
+          <p>Launch copy only claims what a ready demo shows. Partial cells list what's missing, and not-ready cells stay out of the launch.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="enable" class="stage">
+      <div><span class="n">03</span><h2>Enable</h2><p class="goal">Everyone who talks to a customer hears about the launch from us first.</p></div>
+      <ul class="steps">
+        <li><b>Enable sales</b>Quick reference doc, enablement deck, demo playbook, battlecards and market training.</li>
+        <li><b>Enable CSMs and support</b>What changes for existing customers, a product FAQ, and how to handle the first questions and issues.</li>
+      </ul>
+    </section>
+
+    <section id="launch" class="stage">
+      <div><span class="n">04</span><h2>Launch</h2><p class="goal">Every channel reuses the messaging master, so the web page, the press release and the carousel say the same thing.</p></div>
+      <ul class="steps">
+        <li><b>Update the website</b>Segment and solution pages with 30-second videos, mocked up and then built.</li>
+        <li><b>Press release and partner co-marketing</b>External announcement of the launch, plus joint announcements and content with partners.</li>
+        <li><b>Launch to users</b>In-app notifications, email, a blog post and a LinkedIn carousel.</li>
+        <li><b>Events</b>Event-specific video, flyer, roll-up and a refreshed stand panel.</li>
+      </ul>
+    </section>
+
+    <section id="learn" class="stage">
+      <div><span class="n">05</span><h2>Learn</h2><p class="goal">Feedback, measured against the launch KPIs set in stage 2.</p></div>
+      <div>
+        <div class="learn">
+          <div><p class="when">First 90 days</p><h3>Early signs of traction</h3><ul><li>Demo bug checks and demo improvements</li><li>Feature adoption and in-app engagement</li><li>Campaign performance: email, LinkedIn, web page traffic</li></ul></div>
+          <div><p class="when">Ongoing</p><h3>Business results</h3><ul><li>Sales feedback and objections that come up on calls</li><li>Win/loss rates</li><li>Website demo requests and pipeline influenced</li><li>Customer and CSM feedback on the quality of the product's outcomes</li></ul></div>
+        </div>
+        <p class="close">Every result is read against a target agreed before launch, then fed back into shaping the next release.</p>
+      </div>
+    </section>
+
+    <footer>
+      <span>My product launch process. The readiness ratings are illustrative.</span>
+      <a href="https://github.com/tajnelakos/akos-tajnel-claude-assets/blob/main/marketing-assets/product-launch-process/skill.md">The same process as a Claude skill ↗</a>
+    </footer>
+  </div>
+</body>
+</html>
