@@ -24,15 +24,18 @@
   .back { font-size: 14px; color: var(--muted); text-decoration: none; }
   .back:hover { color: var(--ink); }
 
-  .hero { padding: 40px 0 56px; border-bottom: 1px solid var(--line); }
+  .band { background: var(--grey); }
+  .hero { padding: 40px 0 64px; }
   .eyebrow { font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin: 0 0 14px; }
   h1 { font-size: clamp(40px, 6vw, 68px); max-width: 18ch; }
   .lede { max-width: 640px; margin: 22px 0 0; font-size: 18.5px; color: var(--text); }
   .facts { display: flex; flex-wrap: wrap; gap: 10px; margin: 28px 0 0; padding: 0; list-style: none; }
-  .facts li { padding: 7px 15px; border-radius: 999px; background: var(--grey); font-size: 14px; color: var(--ink); }
+  .facts li { padding: 7px 15px; border-radius: 999px; background: var(--paper); font-size: 14px; color: var(--ink); box-shadow: 0 1px 2px rgba(18,19,20,.06); }
   .facts b { font-weight: 600; }
 
-  section { padding: 64px 0; border-bottom: 1px solid var(--line); }
+  section { padding: 72px 0; }
+  section.grey { background: var(--grey); }
+  section.grey .close, section.grey .brief { background: var(--paper); }
   .kicker { font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 0 0 10px; }
   h2 { font-size: clamp(32px, 4vw, 44px); }
   .sub { max-width: 640px; margin: 14px 0 0; }
@@ -47,7 +50,7 @@
   .flow p { font-size: 14.5px; line-height: 1.5; }
   .loop { margin: 16px 0 0; font-size: 15px; color: var(--muted); }
 
-  .stage { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 40px; }
+  .stage > .wrap { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 40px; }
   .stage .n { font-family: var(--serif); font-size: 76px; font-weight: 700; color: var(--accent); line-height: .9; }
   .stage h2 { margin-top: 8px; }
   .stage .goal { margin: 12px 0 0; font-size: 15.5px; }
@@ -66,19 +69,20 @@
   .ready p { padding: 12px 20px 16px; font-size: 14px; border-top: 1px solid var(--line); }
 
   .learn { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-  .learn div { padding: 20px 22px; border: 1px solid var(--line); border-radius: var(--r); box-shadow: var(--shadow); }
+  .learn div { padding: 20px 22px; border: 1px solid var(--line); border-radius: var(--r); box-shadow: var(--shadow); background: var(--paper); }
   .learn h3 { font-size: 24px; margin: 0 0 2px; }
   .learn .when { font-size: 13px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); margin: 0 0 10px; }
   .learn ul { margin: 0; padding-left: 18px; }
   .learn li { margin: 4px 0; }
   .close { margin: 16px 0 0; padding: 16px 22px; border-left: 3px solid var(--accent); background: var(--grey); border-radius: 0 var(--r) var(--r) 0; color: var(--ink); }
 
+  .foot { border-top: 1px solid var(--line); }
   footer { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; padding: 32px 0 56px; font-size: 14px; color: var(--muted); }
   footer a { color: var(--ink); }
 
   @media (max-width: 860px) {
     .flow { grid-template-columns: 1fr 1fr; }
-    .stage { grid-template-columns: 1fr; gap: 20px; }
+    .stage > .wrap { grid-template-columns: 1fr; gap: 20px; }
     .stage .n { font-size: 56px; }
     .learn { grid-template-columns: 1fr; }
     .wrap { padding: 0 20px; }
@@ -86,7 +90,7 @@
 </style>
 </head>
 <body>
-  <div class="wrap">
+  <div class="band"><div class="wrap">
     <div class="top"><a class="name" href="https://akostajnel.com/">Akos Tajnel</a><a class="back" href="https://akostajnel.com/#work">← Back to my work</a></div>
 
     <header class="hero">
@@ -95,8 +99,9 @@
       <p class="lede">This is how I take every launch through, from a new product to a feature release. One messaging master feeds every asset. Demos are checked per market before sales shows them. And success is defined before launch, so the feedback has something to measure against.</p>
       <ul class="facts"><li><b>5</b> stages</li><li><b>14</b> steps</li><li><b>1</b> messaging master</li><li>KPIs set <b>before</b> launch</li><li>Used for <b>6</b> real launches</li></ul>
     </header>
+  </div></div>
 
-    <section>
+  <section><div class="wrap">
       <p class="kicker">The flow</p>
       <h2>Each stage produces what the next one needs</h2>
       <p class="sub">The order is fixed, the timing isn't. A new product and a feature release move at different speeds, but neither skips a stage.</p>
@@ -109,9 +114,9 @@
         <li><a href="#learn"><span class="n">5</span><h3>Learn</h3><p>Feedback against the KPIs</p></a></li>
       </ol>
       <p class="loop">↺ What comes back shapes the next release.</p>
-    </section>
+    </div></section>
 
-    <section id="define" class="stage">
+  <section id="define" class="stage grey"><div class="wrap">
       <div><span class="n">01</span><h2>Define</h2><p class="goal">Settle what the product is, what it's called and what it costs before a single asset is made.</p></div>
       <ul class="steps">
         <li><b>Shape the product</b>Critique features with product and ground them in real use cases for each target segment.</li>
@@ -119,9 +124,9 @@
         <li><b>Name and position</b>Lock solution and feature names and apply the copy rules.</li>
         <li><b>Package and price</b>Set up the tiers, market price lists and the CRM, plus an upsell path for existing customers: which upgrade or add-on the launch creates for them.</li>
       </ul>
-    </section>
+    </div></section>
 
-    <section id="prove" class="stage">
+  <section id="prove" class="stage"><div class="wrap">
       <div><span class="n">02</span><h2>Prove</h2><p class="goal">Find out what works with real customers and real data, and agree what success looks like.</p></div>
       <div>
         <ul class="steps">
@@ -140,17 +145,17 @@
           <p>Launch copy only claims what a ready demo shows. Partial cells list what's missing, and not-ready cells stay out of the launch.</p>
         </div>
       </div>
-    </section>
+    </div></section>
 
-    <section id="enable" class="stage">
+  <section id="enable" class="stage grey"><div class="wrap">
       <div><span class="n">03</span><h2>Enable</h2><p class="goal">Everyone who talks to a customer hears about the launch from us first.</p></div>
       <ul class="steps">
         <li><b>Enable sales</b>Quick reference doc, enablement deck, demo playbook, battlecards and market training.</li>
         <li><b>Enable CSMs and support</b>What changes for existing customers, a product FAQ, and how to handle the first questions and issues.</li>
       </ul>
-    </section>
+    </div></section>
 
-    <section id="launch" class="stage">
+  <section id="launch" class="stage"><div class="wrap">
       <div><span class="n">04</span><h2>Launch</h2><p class="goal">Every channel reuses the messaging master, so the web page, the press release and the carousel say the same thing.</p></div>
       <ul class="steps">
         <li><b>Update the website</b>Segment and solution pages with 30-second videos, mocked up and then built.</li>
@@ -158,9 +163,9 @@
         <li><b>Launch to users</b>In-app notifications, email, a blog post and a LinkedIn carousel.</li>
         <li><b>Events</b>Event-specific video, flyer, roll-up and a refreshed stand panel.</li>
       </ul>
-    </section>
+    </div></section>
 
-    <section id="learn" class="stage">
+  <section id="learn" class="stage grey"><div class="wrap">
       <div><span class="n">05</span><h2>Learn</h2><p class="goal">Feedback, measured against the launch KPIs set in stage 2.</p></div>
       <div>
         <div class="learn">
@@ -169,12 +174,13 @@
         </div>
         <p class="close">Every result is read against a target agreed before launch, then fed back into shaping the next release.</p>
       </div>
-    </section>
+    </div></section>
 
+  <div class="foot"><div class="wrap">
     <footer>
       <span>My product launch process. The readiness ratings are illustrative.</span>
       <a href="https://github.com/tajnelakos/akos-tajnel-claude-assets/blob/main/marketing-assets/product-launch-process/skill.md">The same process as a Claude skill ↗</a>
     </footer>
-  </div>
+  </div></div>
 </body>
 </html>
