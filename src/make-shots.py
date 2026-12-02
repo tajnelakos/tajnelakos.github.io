@@ -62,13 +62,4 @@ with sync_playwright() as p:
         im.save(OUT / f"{name}.jpg", quality=72, optimize=True); tmp.unlink(); pg.close()
         print("ok", name)
     if ONLY: b.close(); raise SystemExit
-    # Sales deck: screenshot individual slides
-    DECK = [1, 3, 5, 6, 7, 11]
-    pg = b.new_page(viewport={"width": 1400, "height": 900})
-    pg.goto((ROOT / "sales-tools/sales-deck-builder/deck-retail-banks.html").as_uri()); pg.wait_for_timeout(1500)
-    for k, n in enumerate(DECK, 1):
-        tmp = OUT / f"deck-{k}.png"; pg.locator(".slide").nth(n - 1).screenshot(path=str(tmp))
-        im = Image.open(tmp).convert("RGB"); im.thumbnail((1200, 1200)); im.save(OUT / f"deck-{k}.jpg", quality=72, optimize=True); tmp.unlink()
-        print("ok", f"deck-{k}")
-    pg.close()
     b.close()
