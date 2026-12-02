@@ -39,7 +39,7 @@ GROUPS = [
          stat="2 pages", stat_note="one template for every rival, all sourced",
          note="The same structure for every rival, and honest about where we're weaker. Every claim is sourced and dated.",
          shots=[("bc-1", "Competitor battlecard, page 1: the overview"), ("bc-detail", "Page 2: claim on the left, what to say on the right")],
-         links=[("Open the battlecards ↗", P + "sales-tools/battlecard/nexascore.html"), ("Download the PDF ↗", P + "sales-tools/battlecard/nexascore.pdf"), ("Read the skill ↗", G + "/blob/main/sales-tools/battlecard/skill.md")]),
+         links=[("Open the battlecards ↗", P + "sales-tools/battlecard/ledgerline.html"), ("Download the PDF ↗", P + "sales-tools/battlecard/ledgerline.pdf"), ("Read the skill ↗", G + "/blob/main/sales-tools/battlecard/skill.md")]),
   ]),
   ("04", "Sales enablement", "Sales decks, case studies and collateral", [
     dict(tag="PriceHubble", title="ROI calculator: Underwriting Solution", line="The business case sales fill in live with a bank: cost savings per loan, net savings after the licence, first-year ROI and the extra revenue.",
