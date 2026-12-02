@@ -3,7 +3,7 @@ Each row: title, line (one sentence), stat, stat_note, note (shown when opened),
 shots (names of files in src/shots, or full URLs, shown as a gallery), links, and optional open / video / tall."""
 P = "https://akostajnel.com/akos-tajnel-claude-assets/"   # Seekridge assets, served from the Seekridge repo
 G = "https://github.com/tajnelakos/akos-tajnel-claude-assets"
-PH = "https://akostajnel.com/pricehubble-work/"            # PriceHubble work, served from the pricehubble-work repo
+PH = "https://akostajnel.com/ph-work/"            # PriceHubble work, served from the ph-work repo
 
 GROUPS = [
   ("01", "Product launch", "Go-to-market for new products", [

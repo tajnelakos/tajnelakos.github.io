@@ -1,6 +1,6 @@
 """Build the portfolio front page (index.html, served at akostajnel.com) as one self-contained file.
 Projects come from src/work.py. Seekridge screenshots are embedded from src/shots; shots given as a full
-URL (the PriceHubble work, served from the pricehubble-work repo) are loaded from that URL instead.
+URL (the PriceHubble work, served from the ph-work repo) are loaded from that URL instead.
 Run from the repo root: python src/build.py"""
 import base64, html as h, json, pathlib, sys
 HERE = pathlib.Path(__file__).resolve().parent
