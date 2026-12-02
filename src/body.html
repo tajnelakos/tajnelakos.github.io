@@ -151,7 +151,6 @@
 <script>
 var IMG = {IMG};
 var PROJECTS = {PROJECTS};
-var FILM = "{P}knowledge-base/video-design-system/assets/Films/segment-retail-lending-16x9.mp4";
 (function () {
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
@@ -193,7 +192,7 @@ var FILM = "{P}knowledge-base/video-design-system/assets/Films/segment-retail-le
     $('#m-cat').textContent = p.cat; $('#m-title').textContent = p.title; $('#m-line').textContent = p.line;
     $('#m-stat').textContent = p.stat; $('#m-note').textContent = p.note;
     var body = '';
-    if (p.video) body += '<div class="film"><video src="' + FILM + '" poster="' + IMG.poster + '" preload="metadata" playsinline aria-label="Seekridge retail banking film"></video><button class="film__play" type="button" aria-label="Play the film">' + PLAY + '</button></div>';
+    if (p.video) body += '<div class="film"><video src="' + p.video + '" poster="' + IMG[p.poster] + '" preload="metadata" playsinline aria-label="' + p.title + '"></video><button class="film__play" type="button" aria-label="Play the film">' + PLAY + '</button></div>';
     if (p.shots.length) body += strip(p);
     $('#m-body').innerHTML = body;
     $('#m-links').innerHTML = p.links.map(function (l, k) { return '<a class="btn ' + (k === 0 ? 'btn--solid' : 'btn--line') + '" href="' + l[1] + '" target="_blank" rel="noopener">' + l[0] + '</a>'; }).join('');
