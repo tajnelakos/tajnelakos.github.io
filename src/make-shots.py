@@ -20,8 +20,6 @@ SHOTS = {
   "winloss-3": ("knowledge-base/win-loss-analysis/win-loss-detailed-analysis.html", "HASH:q3-2026/quadrant", 1280, 820),
   "calls-1": ("knowledge-base/sales-call-analysis/call-analysis-summary.html", "HASH:overview", 1280, 820),
   "calls-2": ("knowledge-base/sales-call-analysis/call-analysis-summary.html", "HASH:findings", 1280, 820),
-  "campaigns-1": ("marketing-assets/persona-email-sequence/campaign-performance-analysis.html", "HASH:overview", 1280, 820),
-  "campaigns-2": ("marketing-assets/persona-email-sequence/campaign-performance-analysis.html", "HASH:subjects", 1280, 820),
   "competitors-1": ("sales-tools/competitor-monitoring/competitor-analyses.html", None, 1280, 820),
   "competitors-2": ("sales-tools/competitor-monitoring/competitor-analyses.html", "Germany, Austria and Switzerland", 1280, 820),
   "bc-1": ("sales-tools/battlecard/nexascore.html", None, 1280, 900),
