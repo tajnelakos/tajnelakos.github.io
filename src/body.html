@@ -174,7 +174,7 @@ var FILM = "{P}knowledge-base/video-design-system/assets/Films/segment-retail-le
     b.addEventListener('click', function () {
       $$('.filter').forEach(function (x) { x.classList.toggle('is-on', x === b); x.setAttribute('aria-pressed', x === b); });
       var g = b.getAttribute('data-g');
-      $$('.card').forEach(function (c) { c.hidden = g !== 'all' && c.getAttribute('data-g') !== g; });
+      $$('.card').forEach(function (c) { c.hidden = g === 'real' ? !c.hasAttribute('data-real') : (g !== 'all' && c.getAttribute('data-g') !== g); });
     });
   });
 
