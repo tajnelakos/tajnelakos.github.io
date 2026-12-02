@@ -124,7 +124,7 @@
       <p>Happy to walk you through any of this live, or talk about how it could work for your team.</p>
       <div class="contact__btns">
         <a class="btn btn--solid" href="https://www.linkedin.com/in/akos-tajnel/">Connect on LinkedIn</a>
-        <a class="btn btn--line" href="mailto:akos.tajnel@gmail.com">akos.tajnel@gmail.com</a>
+        <a class="btn btn--line copy-email" href="mailto:akos.tajnel@gmail.com" data-copy="akos.tajnel@gmail.com" title="Click to copy">akos.tajnel@gmail.com</a>
         <a class="btn btn--line" href="{G}">See the GitHub repo</a>
       </div>
     </div>
@@ -151,6 +151,18 @@
 <div class="lb" id="lb" hidden><button class="lb__close" type="button" aria-label="Close">×</button><button class="lb__prev" type="button" aria-label="Previous">‹</button><img alt=""><button class="lb__next" type="button" aria-label="Next">›</button><p class="lb__cap"></p></div>
 
 <script>
+  document.querySelectorAll('[data-copy]').forEach(function (el) {
+    el.addEventListener('click', function (e) {
+      var text = el.getAttribute('data-copy'), label = el.textContent;
+      if (!navigator.clipboard) return;          // no clipboard: fall back to the mailto link
+      e.preventDefault();
+      navigator.clipboard.writeText(text).then(function () {
+        el.textContent = 'Copied to clipboard';
+        setTimeout(function () { el.textContent = label; }, 1800);
+      }, function () { location.href = el.href; });
+    });
+  });
+
 var IMG = {IMG};
 var PROJECTS = {PROJECTS};
 (function () {
