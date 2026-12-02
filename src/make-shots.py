@@ -8,13 +8,15 @@ from PIL import Image
 import os
 ROOT = pathlib.Path(os.environ.get("SEEKRIDGE", "../akos-tajnel-claude-assets")).resolve()
 OUT = pathlib.Path(__file__).resolve().parent / "shots"
+SITE = pathlib.Path(__file__).resolve().parent.parent
 # name: (page, anchor text or None for the top, viewport width, viewport height)
+# A page starting with "SITE:" is a page in this repo (e.g. the launch process); the rest are Seekridge pages.
 ONLY = set(__import__("sys").argv[1:])
 SHOTS = {
-  "launch-1": ("marketing-assets/product-launch-process/launch-process.html", None, 1280, 820),
-  "launch-2": ("marketing-assets/product-launch-process/launch-process.html", "Each stage produces what the next one needs", 1280, 820),
-  "launch-3": ("marketing-assets/product-launch-process/launch-process.html", "Demo readiness, by market and use case", 1280, 820),
-  "launch-4": ("marketing-assets/product-launch-process/launch-process.html", "Feedback, measured against the launch KPIs", 1280, 820),
+  "launch-1": ("SITE:launch-process/index.html", None, 1280, 820),
+  "launch-2": ("SITE:launch-process/index.html", "The flow", 1280, 820),
+  "launch-3": ("SITE:launch-process/index.html", "Find out what works with real customers", 1280, 820),
+  "launch-4": ("SITE:launch-process/index.html", "Feedback, measured against the launch KPIs", 1280, 820),
   "winloss-1": ("knowledge-base/win-loss-analysis/win-loss-detailed-analysis.html", "HASH:q3-2026/overview", 1280, 820),
   "winloss-2": ("knowledge-base/win-loss-analysis/win-loss-detailed-analysis.html", "HASH:summary", 1280, 820),
   "winloss-3": ("knowledge-base/win-loss-analysis/win-loss-detailed-analysis.html", "HASH:q3-2026/quadrant", 1280, 820),
@@ -46,7 +48,7 @@ with sync_playwright() as p:
     for name, (rel, anchor, w, h) in SHOTS.items():
         if ONLY and name not in ONLY: continue
         pg = b.new_page(viewport={"width": w, "height": h})
-        url = (ROOT / rel).as_uri() + ("#" + anchor[5:] if anchor and anchor.startswith("HASH:") else "")
+        url = (SITE / rel[5:] if rel.startswith("SITE:") else ROOT / rel).as_uri() + ("#" + anchor[5:] if anchor and anchor.startswith("HASH:") else "")
         pg.goto(url); pg.wait_for_timeout(1500)
         if anchor and anchor.startswith("HASH:"): anchor = None
         y = 0

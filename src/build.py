@@ -34,7 +34,7 @@ for num, name, sub, rows in GROUPS:
         note = f'<span>{h.escape(r["stat_note"])}</span>' if r["stat_note"] else ""
         t = r.get("tag")
         tag = ('<span class="card__tag is-real">Real work at PriceHubble</span>' if t == "PriceHubble"
-               else '<span class="card__tag is-real">My real process, Seekridge example</span>' if t == "real-process"
+               else '<span class="card__tag is-real">My launch process</span>' if t == "real-process"
                else '<span class="card__tag">Rebuilt for Seekridge</span>')
         cards.append(
             f'<button class="card rv" type="button" data-i="{i}" data-g="{num}"{' data-real="1"' if t == "PriceHubble" else ''} aria-label="Open {h.escape(r["title"])}">'
