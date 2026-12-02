@@ -36,9 +36,9 @@ GROUPS = [
          shots=[("competitors-1", "Competitor analyses: three regions"), ("competitors-2", "The latest edition, per region")],
          links=[("Open the full page ↗", P + "sales-tools/competitor-monitoring/competitor-analyses.html")]),
     dict(title="Competitive battlecards", line="What a rep needs in the ten seconds after a rival's name comes up.",
-         stat="4 cards", stat_note="one structure, all sourced",
+         stat="1 structure", stat_note="for every rival, all sourced",
          note="The same structure for every rival, and honest about where we're weaker. Every claim is sourced and dated.",
-         shots=[("bc-1", "Battlecard: vs NexaScore"), ("bc-2", "Battlecard: vs Ledgerline"), ("bc-3", "Battlecard: vs Conturo"), ("bc-4", "Battlecard: vs Pocketlens"), ("bc-detail", "Inside a battlecard: what to say")],
+         shots=[("bc-1", "Battlecard: vs NexaScore"), ("bc-detail", "Inside a battlecard: what to say")],
          links=[("Open the battlecards ↗", P + "sales-tools/battlecard/nexascore.html"), ("Read the skill ↗", G + "/blob/main/sales-tools/battlecard/skill.md")]),
   ]),
   ("04", "Sales enablement", "Sales decks, case studies and collateral", [
