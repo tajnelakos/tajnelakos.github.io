@@ -73,7 +73,7 @@
           <p class="sec__intro">Launch plans, analyses, battlecards, sales collateral and brand work, all made with my own AI workflows. Click any of them to take a look.</p>
         </div>
       </div>
-      <p class="fiction">A quick note: most of this work is rebuilt for <b>Seekridge, a company I made up</b>. It helps banks find growth in their own customer data. That way I can show real work without sharing anyone's data. The process and the methods are mine. The company, the customers and the numbers aren't real. Cards marked <b>Real work at PriceHubble</b> are the exception: they're work from my current role, shown next to the Seekridge pieces for the same skill.</p>
+      <p class="fiction">A quick note: cards marked <b>PriceHubble</b> are from my current role. Cards marked <b>Seekridge</b> are rebuilt for a company I made up, so I can show the whole process without sharing anyone's data. The methods are mine; Seekridge, its customers and its numbers aren't real.</p>
       <div class="filters" role="group" aria-label="Filter assets">{FILTERS}</div>
       <div class="cards">{CARDS}</div>
     </div>
@@ -188,7 +188,7 @@ var PROJECTS = {PROJECTS};
     b.addEventListener('click', function () {
       $$('.filter').forEach(function (x) { x.classList.toggle('is-on', x === b); x.setAttribute('aria-pressed', x === b); });
       var g = b.getAttribute('data-g');
-      $$('.card').forEach(function (c) { c.hidden = g === 'real' ? !c.hasAttribute('data-real') : (g !== 'all' && c.getAttribute('data-g') !== g); });
+      $$('.card').forEach(function (c) { c.hidden = g === 'real' ? !c.hasAttribute('data-real') : g === 'seekridge' ? !c.hasAttribute('data-sk') : (g !== 'all' && c.getAttribute('data-g') !== g); });
     });
   });
 
