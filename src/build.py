@@ -49,7 +49,7 @@ for num, name, sub, rows in GROUPS:
             f'<span class="card__stat"><b>{h.escape(r["stat"])}</b>{note}</span></button>')
 
 photo = uri(HERE / "akos-tajnel.jpg")
-hero = "data:image/webp;base64," + base64.b64encode((HERE / "hero-placeholder.webp").read_bytes()).decode()
+hero = "data:image/webp;base64," + base64.b64encode((HERE / "hero-portrait.webp").read_bytes()).decode()
 css = (HERE / "v2.css").read_text()
 safe = lambda o: json.dumps(o, ensure_ascii=False).replace("</", "<\\/")
 body = ((HERE / "body.html").read_text()
