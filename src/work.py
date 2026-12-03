@@ -7,17 +7,17 @@ PH = "https://akostajnel.com/ph-work/"            # PriceHubble work, served fro
 
 GROUPS = [
   ("01", "Product launch", "Go-to-market for new products", [
-    dict(tag="real-process", title="Five stages, one plan", line="The process behind my six PriceHubble launches, from Seed.Signal.Sell to Property Apps, written up as a page and a Claude skill.",
+    dict(tag="real-process", title="Product launch process", line="The process behind my six PriceHubble launches, from Seed.Signal.Sell to Property Apps, written up as a page and a Claude skill.",
          stat="5 stages", stat_note="used for 6 real launches", open=True,
          note="The five stages I take every launch through, from shaping the product to measuring it. A Claude skill turns a launch brief into the plan, in this order.",
          shots=[("launch-1", "Launch process: overview"), ("launch-2", "Five stages, each feeding the next"), ("launch-3", "Prove: pilot, KPIs and demo readiness per market"), ("launch-4", "Learn: results against the KPIs")],
          links=[("Open the full page ↗", "https://akostajnel.com/launch-process/"), ("The same process as a Claude skill ↗", G + "/blob/main/marketing-assets/product-launch-process/skill.md")]),
-    dict(tag="PriceHubble", title="Seed → Signal → Sell deck", line="The generic deck for the AI growth platform I lead go-to-market for: the story, the framework and the platform.",
+    dict(tag="PriceHubble", title="Product pitch deck", line="The generic deck for the AI growth platform I lead go-to-market for: the story, the framework and the platform.",
          stat="16 slides", stat_note="works for any industry",
          note="The version of the deck that fits any industry. The full deck adds a section per industry, which I've left out here.",
          shots=[(PH + "sss/slides/01.jpg", "Seed → Signal → Sell: cover"), (PH + "sss/slides/06.jpg", "The three steps"), (PH + "sss/slides/05.jpg", "Turn your contacts into opportunities"), (PH + "sss/slides/16.jpg", "Automation Studio")],
          links=[("See all slides ↗", PH + "sss/")]),
-    dict(tag="PriceHubble", title="Mortgage lending film", line="Seed → Signal → Sell for mortgage lenders, told in under a minute.",
+    dict(tag="PriceHubble", title="Launch video", line="Seed → Signal → Sell for mortgage lenders, told in under a minute.",
          stat="57 sec", stat_note="", open=True, video=PH + "films/mortgage-lending.mp4", poster=PH + "films/mortgage-lending-poster.jpg",
          note="A short film for mortgage lenders on PriceHubble's Seed → Signal → Sell platform.",
          shots=[], links=[]),
