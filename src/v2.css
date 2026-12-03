@@ -107,6 +107,9 @@ p { margin: 0; }
 .filter.is-real { display: inline-flex; align-items: center; gap: 8px; }
 .filter.is-real::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--ink); }
 .filter.is-real.is-on::before { background: #fff; }
+.filter.is-sk { display: inline-flex; align-items: center; gap: 8px; }
+.filter.is-sk::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #1A3A5C; }
+.filter.is-sk.is-on::before { background: #fff; }
 .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 44px 28px; }
 .card { display: block; text-align: left; font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
 .card[hidden] { display: none; }
@@ -268,5 +271,6 @@ p { margin: 0; }
 .card__cover { position: relative; }
 .card__tag { position: absolute; left: 12px; top: 12px; z-index: 2; padding: 5px 10px; border-radius: 999px; font-size: 12px; font-weight: 500; line-height: 1.2; background: rgba(255,255,255,.94); color: var(--ink); border: 1px solid var(--line); }
 .card__tag.is-real { background: var(--ink); color: #fff; border-color: var(--ink); }
+.card__tag.is-sk { background: #1A3A5C; color: #fff; border-color: #1A3A5C; }
 
 .copy-email { min-width: 214px; justify-content: center; }

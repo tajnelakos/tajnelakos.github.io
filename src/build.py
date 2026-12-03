@@ -19,7 +19,7 @@ projects, cards, filters = [], [], ['<button class="filter is-on" type="button" 
 n_real = sum(1 for g in GROUPS for r in g[3] if r.get("tag") == "PriceHubble")
 filters.append(f'<button class="filter is-real" type="button" data-g="real" aria-pressed="false">PriceHubble<small>{n_real}</small></button>')
 n_sk = sum(1 for g in GROUPS for r in g[3] if not r.get("tag"))
-filters.append(f'<button class="filter" type="button" data-g="seekridge" aria-pressed="false">Seekridge<small>{n_sk}</small></button>')
+filters.append(f'<button class="filter is-sk" type="button" data-g="seekridge" aria-pressed="false">Seekridge<small>{n_sk}</small></button>')
 for num, name, sub, rows in GROUPS:
     filters.append(f'<button class="filter" type="button" data-g="{num}" aria-pressed="false">{h.escape(name)}<small>{len(rows)}</small></button>')
     # real work first in every group (PriceHubble work and my real process), otherwise as listed in work.py
@@ -39,7 +39,7 @@ for num, name, sub, rows in GROUPS:
         t = r.get("tag")
         tag = ('<span class="card__tag is-real">PriceHubble</span>' if t == "PriceHubble"
                else '<span class="card__tag is-real">My launch process</span>' if t == "real-process"
-               else '<span class="card__tag">Seekridge</span>')
+               else '<span class="card__tag is-sk">Seekridge</span>')
         cards.append(
             f'<button class="card rv" type="button" data-i="{i}" data-g="{num}"{' data-real="1"' if t == "PriceHubble" else (' data-sk="1"' if not t else '')} aria-label="Open {h.escape(r["title"])}">'
             f'<span class="card__cover ui-card{tall}"><img data-k="{cover}" alt="">{play}{tag}</span>'
