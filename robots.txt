@@ -1,0 +1,7 @@
+# The pages under /ph-work/ carry a noindex tag, so they stay crawlable for search engines to see it.
+# Its files (PDFs, video, images) cannot carry the tag, so they are blocked here.
+User-agent: *
+Disallow: /ph-work/*.pdf$
+Disallow: /ph-work/*.mp4$
+Disallow: /ph-work/*.jpg$
+Disallow: /ph-work/*.png$

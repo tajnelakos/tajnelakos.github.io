@@ -16,7 +16,7 @@ GROUPS = [
          stat="21 slides", stat_note="works for any industry",
          note="The version of the deck that fits any industry. The full deck adds a section per industry, which I've left out here.",
          shots=[(PH + "sss/slides/01.jpg", "Seed → Signal → Sell: cover"), (PH + "sss/slides/06.jpg", "The three steps"), (PH + "sss/slides/05.jpg", "Turn your contacts into opportunities"), (PH + "sss/slides/16.jpg", "Automation Studio")],
-         links=[("See all slides ↗", PH + "sss/"), ("Download the PDF ↗", PH + "sss/seed-signal-sell.pdf")]),
+         links=[("See all slides ↗", PH + "sss/")]),
     dict(tag="PriceHubble", title="Mortgage lending film", line="Seed → Signal → Sell for mortgage lenders, told in under a minute.",
          stat="57 sec", stat_note="", open=True, video=PH + "films/mortgage-lending.mp4", poster=PH + "films/mortgage-lending-poster.jpg",
          note="A short film for mortgage lenders on PriceHubble's Seed → Signal → Sell platform.",
