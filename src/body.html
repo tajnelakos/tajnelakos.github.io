@@ -151,6 +151,22 @@
 <div class="lb" id="lb" hidden><button class="lb__close" type="button" aria-label="Close">×</button><button class="lb__prev" type="button" aria-label="Previous">‹</button><img alt=""><button class="lb__next" type="button" aria-label="Next">›</button><p class="lb__cap"></p></div>
 
 <script>
+  // Umami: which cards, filters and links visitors use
+  document.addEventListener('click', function (e) {
+    if (!window.umami) return;
+    var c = e.target.closest('.card');
+    if (c) { umami.track('Card opened', { title: (c.getAttribute('aria-label') || '').replace(/^Open /, '') }); return; }
+    var f = e.target.closest('.filter');
+    if (f) { umami.track('Filter used', { filter: (f.firstChild && f.firstChild.textContent || '').trim() }); return; }
+    var a = e.target.closest('a[href^="http"]');
+    if (a) {
+      var t = document.getElementById('m-title');
+      var inModal = !!a.closest('.modal');
+      umami.track('Link clicked', { label: (a.textContent.trim() || a.getAttribute('aria-label') || ''), url: a.href, card: inModal && t ? t.textContent : '' });
+    }
+  });
+</script>
+<script>
   document.querySelectorAll('[data-copy]').forEach(function (el) {
     el.addEventListener('click', function (e) {
       var text = el.getAttribute('data-copy'), label = el.textContent;

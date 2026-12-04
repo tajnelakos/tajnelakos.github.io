@@ -63,6 +63,7 @@ html = f"""<!DOCTYPE html>
 <title>Akos Tajnel — Product marketing</title>
 <meta name="description" content="Akos Tajnel, B2B SaaS professional since 2018 and product marketing lead: launches, customer insight, competitive intelligence and sales enablement, with the AI workflows behind them.">
 <link rel="icon" href="{photo}">
+<script defer src="https://cloud.umami.is/script.js" data-website-id="09bf43c5-daff-44da-b1f2-19c3af26ad75"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
