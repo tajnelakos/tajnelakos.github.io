@@ -17,9 +17,8 @@ def uri(path):
 img = {}
 projects, cards, filters = [], [], ['<button class="filter is-on" type="button" data-g="all" aria-pressed="true">All</button>']
 n_real = sum(1 for g in GROUPS for r in g[3] if r.get("tag") == "PriceHubble")
-filters.append(f'<button class="filter is-real" type="button" data-g="real" aria-pressed="false">PriceHubble<small>{n_real}</small></button>')
+filters.append(f'<button class="filter" type="button" data-g="real" aria-pressed="false">PriceHubble<small>{n_real}</small></button>')
 n_sk = sum(1 for g in GROUPS for r in g[3] if not r.get("tag"))
-filters.append(f'<button class="filter is-sk" type="button" data-g="seekridge" aria-pressed="false">Seekridge<small>{n_sk}</small></button>')
 for num, name, sub, rows in GROUPS:
     filters.append(f'<button class="filter" type="button" data-g="{num}" aria-pressed="false">{h.escape(name)}<small>{len(rows)}</small></button>')
     # real work first in every group (PriceHubble work and my real process), otherwise as listed in work.py
