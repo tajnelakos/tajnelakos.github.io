@@ -123,6 +123,7 @@
   .flow { margin: 44px 0 0; display: grid; gap: 14px; }
   .flow__row { display: grid; gap: 12px; }
   .flow__row--4 { grid-template-columns: repeat(4, 1fr); }
+  .flow__row--sources .node { padding: 11px 12px; font-size: 14.5px; display: flex; align-items: center; justify-content: center; }
   .flow__row--3 { grid-template-columns: repeat(3, 1fr); }
   .flow__label { font-family: 'Geist Mono', monospace; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: #6B6B6B; text-align: center; margin: 0 0 12px; }
   .flow__more { font-size: 14px; color: #6B6B6B; text-align: center; font-style: italic; margin: 10px 0 0; }
@@ -319,14 +320,20 @@
       <h2>One source of truth. Every team works from it.</h2>
       <p class="intro">What you know about your product, customers and market goes into one knowledge base that AI can read. The workflows built on it serve marketing, sales and customer success. What those teams learn goes back in, after a person checks it.</p>
       <div class="flow" aria-label="Diagram of the system">
-        <p class="flow__label">Where the knowledge comes from</p>
-        <div class="flow__row flow__row--3 flow__row--sources">
+        <p class="flow__label">What goes into the knowledge base</p>
+        <div class="flow__row flow__row--4 flow__row--sources">
+          <div class="node"><b>Positioning and messaging</b></div>
+          <div class="node"><b>ICP and personas</b></div>
+          <div class="node"><b>Industry use cases</b></div>
+          <div class="node"><b>Product and pricing</b></div>
+          <div class="node"><b>Competitors</b></div>
+          <div class="node"><b>Brand guidelines</b></div>
+          <div class="node"><b>Design systems</b></div>
+          <div class="node"><b>Win/loss analysis</b></div>
           <div class="node"><b>CRM and sales calls</b></div>
           <div class="node"><b>Customer interviews</b></div>
           <div class="node"><b>Customer success calls and feedback</b></div>
           <div class="node"><b>Product usage</b></div>
-          <div class="node"><b>Market and competitors</b></div>
-          <div class="node"><b>Product and pricing</b></div>
         </div>
         <p class="flow__more">…and wherever else your team keeps what it knows.</p>
         <div class="hub" role="img" aria-label="The shared knowledge base in the middle sends each team its own outputs: sales, marketing and customer success.">
