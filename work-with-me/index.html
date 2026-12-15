@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AI marketing systems for B2B marketing and sales teams · Akos Tajnel</title>
-<meta name="description" content="I build and run AI marketing systems for B2B marketing and sales teams: one shared knowledge base, the AI workflows on top of it, and a monthly adoption report for leadership. Remote, across Europe.">
+<title>AI systems for B2B marketing, sales and customer success teams · Akos Tajnel</title>
+<meta name="description" content="I build and run AI systems for B2B marketing, sales and customer success teams: one shared knowledge base, the AI workflows on top of it, and a monthly adoption report for leadership. Remote, across Europe.">
 <meta name="robots" content="noindex">
 <link rel="canonical" href="https://akostajnel.com/work-with-me/">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -18,7 +18,7 @@
       "@type": "Person",
       "@id": "https://akostajnel.com/#akos",
       "name": "Akos Tajnel",
-      "jobTitle": "AI marketing systems specialist for B2B marketing and sales teams",
+      "jobTitle": "AI systems specialist for B2B marketing, sales and customer success teams",
       "url": "https://akostajnel.com/",
       "image": "https://akostajnel.com/work-with-me/akos-tajnel.webp",
       "email": "mailto:akos.tajnel@gmail.com",
@@ -32,7 +32,7 @@
       "url": "https://akostajnel.com/work-with-me/",
       "provider": {"@id": "https://akostajnel.com/#akos"},
       "areaServed": "Europe",
-      "description": "Builds and runs AI marketing systems for B2B marketing and sales teams: a shared, AI-readable knowledge base, AI workflows for marketing, sales and customer success, and a monthly adoption report for leadership.",
+      "description": "Builds and runs AI systems for B2B marketing, sales and customer success teams: a shared, AI-readable knowledge base, AI workflows for marketing, sales and customer success, and a monthly adoption report for leadership.",
       "hasOfferCatalog": {
         "@type": "OfferCatalog",
         "name": "Ways to work together",
@@ -46,7 +46,7 @@
     {
       "@type": "FAQPage",
       "mainEntity": [
-        {"@type": "Question", "name": "Who is this for?", "acceptedAnswer": {"@type": "Answer", "text": "B2B companies with roughly 50 to 500 employees, a small marketing team and an established sales team, selling a product that takes some explaining. Usually the team already pays for AI tools, but everyone uses them their own way."}},
+        {"@type": "Question", "name": "Who is this for?", "acceptedAnswer": {"@type": "Answer", "text": "B2B companies with roughly 50 to 500 employees, a small marketing team, an established sales team and people who look after customers after the sale, selling a product that takes some explaining. Usually the team already pays for AI tools, but everyone uses them their own way."}},
         {"@type": "Question", "name": "Do you work with Claude or ChatGPT?", "acceptedAnswer": {"@type": "Answer", "text": "Both. I build most systems in Claude, but the knowledge base and the workflows also work in ChatGPT, and I build in whichever your company already pays for."}},
         {"@type": "Question", "name": "Who owns the system?", "acceptedAnswer": {"@type": "Answer", "text": "You do. Everything is built in your own accounts and your own repository, documented and handed over. If we stop working together, the system stays with you and keeps working."}},
         {"@type": "Question", "name": "Will the AI make decisions for us?", "acceptedAnswer": {"@type": "Answer", "text": "No. The system gathers, analyses, drafts and suggests options. People own the strategy and approve everything before it goes out."}},
@@ -135,6 +135,11 @@
   .loopnote { margin: 18px 0 0; font-size: 15px; color: var(--muted); text-align: center; }
   .loopnote b { color: var(--orange-ink); font-weight: 600; }
 
+  .teams { margin: 40px 0 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .team { border: 1px solid var(--line); border-radius: var(--r); padding: 24px; background: var(--paper); display: flex; flex-direction: column; gap: 18px; }
+  .team__name { font-family: var(--mono); font-size: 13px; letter-spacing: .04em; text-transform: uppercase; color: var(--orange-ink); padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+  .usecase h3 { font-size: 18px; margin: 0 0 6px; }
+  .usecase p { font-size: 15.5px; }
   .steps { margin: 40px 0 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; counter-reset: s; }
   .step { border: 1px solid var(--line); border-radius: var(--r); padding: 24px; background: var(--paper); display: flex; flex-direction: column; gap: 10px; }
   .step__n { font-family: var(--mono); font-size: 13px; color: var(--orange-ink); }
@@ -213,7 +218,7 @@
   @media (max-width: 860px) {
     .hero__grid, .report, .about { grid-template-columns: 1fr; }
     .hero__fig { order: -1; max-width: 240px; margin: 0 auto 8px; }
-    .today, .stats, .steps, .offers { grid-template-columns: 1fr; }
+    .today, .stats, .steps, .offers, .teams { grid-template-columns: 1fr; }
     .signs, .proof { grid-template-columns: 1fr; }
     .flow__row--4 { grid-template-columns: 1fr 1fr; }
     .flow__row--3 { grid-template-columns: 1fr; }
@@ -226,7 +231,7 @@
 
 <header class="wrap top">
   <a class="name" href="https://akostajnel.com/">Akos Tajnel</a>
-  <nav aria-label="Sections"><a href="#system">The system</a><a href="#how">How it works</a><a href="#work-together">Work together</a><a href="#faq">FAQ</a></nav>
+  <nav aria-label="Sections"><a href="#system">The system</a><a href="#teams">For each team</a><a href="#how">How it works</a><a href="#work-together">Work together</a><a href="#faq">FAQ</a></nav>
   <a class="btn btn--solid" href="#contact" data-umami-event="cta-top">Book a call</a>
 </header>
 
@@ -234,9 +239,9 @@
   <section class="hero" style="padding-top:24px">
     <div class="wrap hero__grid">
       <div>
-        <p class="kicker">AI marketing systems for B2B marketing and sales teams</p>
+        <p class="kicker">AI systems for B2B marketing, sales and customer success teams</p>
         <h1>Your team uses AI.<br>Does your AI <em>know your business?</em></h1>
-        <p class="lede">I build and run AI marketing systems for B2B marketing and sales teams. One shared knowledge base about your product, customers and competitors. AI workflows on top of it. And a monthly report that shows leadership what is working.</p>
+        <p class="lede">I build and run AI systems for B2B marketing, sales and customer success teams. One shared knowledge base about your product, customers and competitors. AI workflows on top of it. And a monthly report that shows leadership what is working.</p>
         <div class="hero__btns">
           <a class="btn btn--solid" href="#contact" data-umami-event="cta-hero">Book a 20-minute call</a>
           <a class="btn btn--line" href="#system">See how it works</a>
@@ -274,10 +279,12 @@
       <h2>You'll recognise at least three of these.</h2>
       <ul class="signs">
         <li>Sales asks for more decks, battlecards and case studies than marketing can make.</li>
-        <li>Everyone pays for AI, but nobody can say what the team gets from it.</li>
-        <li>Your best AI user keeps their workflows in their head. If they leave, the workflows leave too.</li>
+        <li>Reps ask marketing and product the same questions every week, in Slack.</li>
+        <li>Every proposal and follow-up deck is rebuilt from scratch.</li>
+        <li>A new customer's success manager doesn't know what sales promised them.</li>
+        <li>Preparing a business review takes longer than the meeting itself.</li>
+        <li>What customers tell customer success never reaches marketing or product.</li>
         <li>When pricing or positioning changes, you update it by hand in ten places.</li>
-        <li>Win/loss findings and call notes never make it back into the materials.</li>
         <li>Leadership asks what AI changed, and the answer is a feeling, not a number.</li>
       </ul>
     </div>
@@ -298,7 +305,7 @@
         <div class="arrow">↓</div>
         <div class="node node--core"><b>Shared knowledge base</b><small style="color:#BDBDBD">positioning, messaging, personas, competitors, brand rules</small></div>
         <div class="arrow">↓</div>
-        <div class="node node--core"><b>AI workflows</b><small style="color:#BDBDBD">battlecards, case studies, decks, competitor updates, win/loss reports</small></div>
+        <div class="node node--core"><b>AI workflows</b><small style="color:#BDBDBD">battlecards, case studies, rep Q&amp;A, deal materials, handoff briefs, business reviews</small></div>
         <div class="arrow">↓</div>
         <div class="flow__row flow__row--3">
           <div class="node node--team"><b>Marketing</b></div>
@@ -312,7 +319,34 @@
     </div>
   </section>
 
-  <section id="how">
+  <section id="teams">
+    <div class="wrap">
+      <p class="kicker">What it does for each team</p>
+      <h2>Not just marketing. Every team that talks to customers.</h2>
+      <p class="intro">The same knowledge base runs different workflows for each team. These are the ones that save the most time, and that a mid-size team rarely has today.</p>
+      <div class="teams">
+        <div class="team" id="team-marketing">
+          <p class="team__name">Marketing</p>
+          <div class="usecase"><h3>Battlecards that stay current</h3><p>They refresh when a competitor changes or win/loss findings come in, with a person approving each change.</p></div>
+          <div class="usecase"><h3>Case studies and decks from deal data</h3><p>Drafted from the CRM and call notes, on-brand, ready for review instead of a blank page.</p></div>
+          <div class="usecase"><h3>Competitor and win/loss reports</h3><p>On a schedule, from your own deals and the market, not from memory.</p></div>
+        </div>
+        <div class="team" id="team-sales">
+          <p class="team__name">Sales</p>
+          <div class="usecase"><h3>An assistant that answers reps' questions</h3><p>Reps ask in Slack or Teams and get a sourced answer on product, competitors, pricing and references, from the knowledge base. Marketing stops answering the same question every week.</p></div>
+          <div class="usecase"><h3>Materials for each deal</h3><p>The follow-up email, the proposal and a tailored deck, drafted from the call and the knowledge base. The rep edits instead of building.</p></div>
+        </div>
+        <div class="team" id="team-cs">
+          <p class="team__name">Customer success</p>
+          <div class="usecase"><h3>A handoff brief for every new customer</h3><p>Why they bought, what sales promised, who decides and what success looks like, so nobody starts from zero after the contract is signed.</p></div>
+          <div class="usecase"><h3>Business reviews with a value story</h3><p>The customer's own results, usage and open issues on one page, told as a story their leadership can renew on.</p></div>
+          <div class="usecase"><h3>Customer feedback that reaches other teams</h3><p>Why customers stay or leave, what they ask for, and who would make a good case study, back into the knowledge base.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="soft" id="how">
     <div class="wrap">
       <p class="kicker">How it works</p>
       <h2>Built in steps, one team at a time.</h2>
@@ -327,20 +361,20 @@
         <div class="step">
           <span class="step__n">Step 2</span>
           <h3>Sales</h3>
-          <p>Sales works from the same knowledge base. Battlecards and deal materials update when competitors or win/loss findings change.</p>
-          <p class="get"><b>You get:</b> materials reps trust, and a loop from deals back to marketing.</p>
+          <p>Reps get an assistant that answers their questions from the knowledge base, and deal materials drafted from each call. What they hear on calls goes back to marketing.</p>
+          <p class="get"><b>You get:</b> answers and materials reps trust, and a loop from deals back to marketing.</p>
         </div>
         <div class="step">
           <span class="step__n">Step 3</span>
           <h3>Customer success</h3>
-          <p>What customers say after they buy, and why they stay or leave, feeds the same system.</p>
+          <p>Every new customer arrives with a handoff brief, business reviews are prepared from the customer's own data, and what customers say feeds the same system.</p>
           <p class="get"><b>You get:</b> one picture of the customer, shared by every team that talks to them.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="soft" id="report">
+  <section id="report">
     <div class="wrap report">
       <div>
         <p class="kicker">The monthly adoption report</p>
@@ -379,7 +413,7 @@
           <h3>Workshop</h3>
           <ul>
             <li>One day with your team</li>
-            <li>What AI can do for your marketing and sales today</li>
+            <li>What AI can do for your marketing, sales and customer success today</li>
             <li>Which workflows to build first, and why</li>
             <li>A roadmap, and a clear in-house or external decision</li>
           </ul>
@@ -469,7 +503,7 @@
       <p class="kicker">FAQ</p>
       <h2>Questions teams ask first.</h2>
       <div class="faq">
-        <details><summary>Who is this for?</summary><p>B2B companies with roughly 50 to 500 employees, a small marketing team and an established sales team, selling a product that takes some explaining. Usually the team already pays for AI tools, but everyone uses them their own way.</p></details>
+        <details><summary>Who is this for?</summary><p>B2B companies with roughly 50 to 500 employees, a small marketing team, an established sales team and people who look after customers after the sale, selling a product that takes some explaining. Usually the team already pays for AI tools, but everyone uses them their own way.</p></details>
         <details><summary>Do you work with Claude or ChatGPT?</summary><p>Both. I build most systems in Claude, but the knowledge base and the workflows also work in ChatGPT, and I build in whichever your company already pays for.</p></details>
         <details><summary>Who owns the system?</summary><p>You do. Everything is built in your own accounts and your own repository, documented and handed over. If we stop working together, the system stays with you and keeps working.</p></details>
         <details><summary>Will the AI make decisions for us?</summary><p>No. The system gathers, analyses, drafts and suggests options. People own the strategy and approve everything before it goes out.</p></details>
