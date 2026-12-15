@@ -171,7 +171,8 @@
   .teams { margin: 40px 0 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
   .team { border: 1px solid var(--line); border-radius: var(--r); padding: 24px; background: var(--paper); display: flex; flex-direction: column; gap: 18px; }
   .team__name { font-family: var(--mono); font-size: 13px; letter-spacing: .04em; text-transform: uppercase; color: var(--orange-ink); padding-bottom: 12px; border-bottom: 1px solid var(--line); }
-  .usecase h3 { font-size: 18px; margin: 0 0 6px; }
+  .usecase h3 { font-size: 18px; margin: 0; line-height: 1.3; }
+  .usecase + .usecase { border-top: 1px solid var(--line); padding-top: 14px; margin-top: 14px; }
   .usecase p { font-size: 15.5px; }
   .steps { margin: 40px 0 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; counter-reset: s; }
   .step { border: 1px solid var(--line); border-radius: var(--r); padding: 24px; background: var(--paper); display: flex; flex-direction: column; gap: 10px; }
@@ -412,21 +413,22 @@
       <div class="teams">
         <div class="team" id="team-sales">
           <p class="team__name">Sales</p>
-          <div class="usecase"><h3>Battlecards that stay current</h3><p>When a competitor moves or pricing changes, the battlecard updates and reps hear about it.</p></div>
-          <div class="usecase"><h3>The right deck and case study for every deal</h3><p>Pricing changes land in the deck, and reps know when a new case study is ready.</p></div>
-          <div class="usecase"><h3>Answers in Slack or Teams</h3><p>Reps ask, and the assistant answers from the knowledge base. Marketing stops answering the same question every week.</p></div>
+          <div class="usecase"><h3>Battlecards that update when a competitor moves</h3></div>
+          <div class="usecase"><h3>Pricing changes land in the deck</h3></div>
+          <div class="usecase"><h3>New case studies reach reps when ready</h3></div>
+          <div class="usecase"><h3>Rep questions answered in Slack or Teams</h3></div>
         </div>
         <div class="team" id="team-marketing">
           <p class="team__name">Marketing</p>
-          <div class="usecase"><h3>Messaging that keeps up</h3><p>When positioning changes, drafts update everywhere it is used.</p></div>
-          <div class="usecase"><h3>What sales hears, every week</h3><p>New objections and win/loss reasons from calls, summarized.</p></div>
-          <div class="usecase"><h3>Outdated content flagged</h3><p>Pages that no longer match the knowledge base get flagged before a prospect finds them.</p></div>
+          <div class="usecase"><h3>Messaging updated everywhere it is used</h3></div>
+          <div class="usecase"><h3>Objections and win/loss reasons from every call</h3></div>
+          <div class="usecase"><h3>Outdated pages flagged before prospects see them</h3></div>
         </div>
         <div class="team" id="team-cs">
           <p class="team__name">Customer success</p>
-          <div class="usecase"><h3>A handoff brief for every new customer</h3><p>Why they bought, what sales promised, who decides and what success looks like, so nobody starts from zero after the contract is signed.</p></div>
-          <div class="usecase"><h3>Talking points for every release and price change</h3><p>Product updates and the 2027 pricing, in words a CSM can use with customers.</p></div>
-          <div class="usecase"><h3>QBR prep from usage and results</h3><p>The customer's usage, results and open issues, ready before every quarterly review.</p></div>
+          <div class="usecase"><h3>A handoff brief for every new customer</h3></div>
+          <div class="usecase"><h3>Talking points for every release and price change</h3></div>
+          <div class="usecase"><h3>QBR prep from usage and results</h3></div>
         </div>
       </div>
     </div>
