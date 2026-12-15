@@ -124,6 +124,8 @@
   .flow__row { display: grid; gap: 12px; }
   .flow__row--4 { grid-template-columns: repeat(4, 1fr); }
   .flow__row--3 { grid-template-columns: repeat(3, 1fr); }
+  .flow__label { font-family: 'Geist Mono', monospace; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: #6B6B6B; text-align: center; margin: 0 0 12px; }
+  .flow__more { font-size: 14px; color: #6B6B6B; text-align: center; font-style: italic; margin: 10px 0 0; }
   .node { border-radius: 12px; padding: 14px 16px; text-align: center; font-size: 15px; background: var(--paper); border: 1px solid var(--line); }
   .node b { display: block; color: var(--ink); font-weight: 600; }
   .node small { display: block; color: var(--muted); font-size: 13.5px; }
@@ -222,6 +224,7 @@
     .signs, .proof { grid-template-columns: 1fr; }
     .flow__row--4 { grid-template-columns: 1fr 1fr; }
     .flow__row--3 { grid-template-columns: 1fr; }
+    .flow__row--sources { grid-template-columns: 1fr 1fr; }
     .top nav { display: none; }
     section { padding: 60px 0; }
   }
@@ -296,12 +299,16 @@
       <h2>One source of truth. Every team works from it.</h2>
       <p class="intro">What you know about your product, customers and market goes into one knowledge base that AI can read. The workflows built on it serve marketing, sales and customer success. What those teams learn goes back in, after a person checks it.</p>
       <div class="flow" aria-label="Diagram of the system">
-        <div class="flow__row flow__row--4">
+        <p class="flow__label">Where the knowledge comes from</p>
+        <div class="flow__row flow__row--3 flow__row--sources">
           <div class="node"><b>CRM and sales calls</b></div>
           <div class="node"><b>Customer interviews</b></div>
+          <div class="node"><b>Customer success calls and feedback</b></div>
+          <div class="node"><b>Product usage</b></div>
           <div class="node"><b>Market and competitors</b></div>
           <div class="node"><b>Product and pricing</b></div>
         </div>
+        <p class="flow__more">…and wherever else your team keeps what it knows.</p>
         <div class="arrow">↓</div>
         <div class="node node--core"><b>Shared knowledge base</b><small style="color:#BDBDBD">positioning, messaging, personas, competitors, brand rules</small></div>
         <div class="arrow">↓</div>
@@ -340,7 +347,7 @@
           <p class="team__name">Customer success</p>
           <div class="usecase"><h3>A handoff brief for every new customer</h3><p>Why they bought, what sales promised, who decides and what success looks like, so nobody starts from zero after the contract is signed.</p></div>
           <div class="usecase"><h3>Business reviews with a value story</h3><p>The customer's own results, usage and open issues on one page, told as a story their leadership can renew on.</p></div>
-          <div class="usecase"><h3>Customer feedback that reaches other teams</h3><p>Why customers stay or leave, what they ask for, and who would make a good case study, back into the knowledge base.</p></div>
+          <div class="usecase"><h3>Customer feedback that reaches other teams</h3><p>Why customers stay or leave, what they ask for, and who would make a good case study, back into the knowledge base. It reaches marketing, sales and product.</p></div>
         </div>
       </div>
     </div>
