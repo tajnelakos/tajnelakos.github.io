@@ -92,6 +92,9 @@
   h1 { font-size: clamp(38px, 5.4vw, 60px); }
   h1 em { font-style: normal; color: var(--orange); }
   .lede { margin: 22px 0 0; font-size: 19px; max-width: 34em; }
+  .hero__lead { margin: 18px 0 0; padding: 14px 18px; border-left: 3px solid var(--orange); background: var(--orange-soft); border-radius: 0; font-size: 17px; line-height: 1.5; color: var(--ink); }
+  .hero__lead b { font-weight: 600; }
+  .hero__lead a { color: var(--orange-ink); font-weight: 500; white-space: nowrap; }
   .hero__btns { display: flex; flex-wrap: wrap; gap: 12px; margin: 30px 0 0; }
   .hero__fig { position: relative; }
   .hero__fig img { width: 100%; height: auto; max-width: 380px; display: block; margin: 0 auto; border-radius: 200px 200px var(--r) var(--r); background: var(--soft); }
@@ -270,7 +273,7 @@
 
 <header class="wrap top">
   <a class="name" href="https://akostajnel.com/">Akos Tajnel</a>
-  <nav aria-label="Sections"><a href="#system">The system</a><a href="#teams">For each team</a><a href="#how">How it works</a><a href="#work-together">Work together</a><a href="#faq">FAQ</a></nav>
+  <nav aria-label="Sections"><a href="#system">The system</a><a href="#teams">For each team</a><a href="#report">Leadership report</a><a href="#how">How it works</a><a href="#work-together">Work together</a><a href="#faq">FAQ</a></nav>
   <a class="btn btn--solid" href="#contact" data-umami-event="cta-top">Book a call</a>
 </header>
 
@@ -280,7 +283,8 @@
       <div>
         <p class="kicker">AI systems for B2B marketing, sales and customer success teams</p>
         <h1>Your team uses AI.<br>Does your AI <em>know your business?</em></h1>
-        <p class="lede">I build and run AI systems for B2B marketing, sales and customer success teams. One shared knowledge base about your product, customers and competitors. AI workflows on top of it. And a monthly report that shows leadership what is working.</p>
+        <p class="lede">I build and run AI systems for B2B marketing, sales and customer success teams. One shared knowledge base about your product, customers and competitors. AI workflows on top of it.</p>
+        <p class="hero__lead"><b>And every month, leadership sees who uses AI, for what, and how much time it saves.</b> <a href="#report">See a sample report →</a></p>
         <div class="hero__btns">
           <a class="btn btn--solid" href="#contact" data-umami-event="cta-hero">Book a 20-minute call</a>
           <a class="btn btn--line" href="#system">See how it works</a>
@@ -433,35 +437,7 @@
     </div>
   </section>
 
-  <section class="soft" id="how">
-    <div class="wrap">
-      <p class="kicker">How it works</p>
-      <h2>Built in steps, one team at a time.</h2>
-      <p class="intro">You see the whole system from day one. We build it in steps, so each one proves itself before the next.</p>
-      <div class="steps">
-        <div class="step">
-          <span class="step__n">Step 1 · Weeks 1–4</span>
-          <h3>Marketing</h3>
-          <p>We time a few of today's tasks, set up the shared knowledge base, and build the first workflows where marketing loses the most time.</p>
-          <p class="get"><b>You get:</b> the knowledge base, your first working workflows, and a baseline to measure against.</p>
-        </div>
-        <div class="step">
-          <span class="step__n">Step 2</span>
-          <h3>Sales</h3>
-          <p>Reps get an assistant that answers their questions from the knowledge base, and deal materials drafted from each call. What they hear on calls goes back to marketing.</p>
-          <p class="get"><b>You get:</b> answers and materials reps trust, and a loop from deals back to marketing.</p>
-        </div>
-        <div class="step">
-          <span class="step__n">Step 3</span>
-          <h3>Customer success</h3>
-          <p>Every new customer arrives with a handoff brief, QBRs are prepared from usage and results, and what customers say feeds the same system.</p>
-          <p class="get"><b>You get:</b> one picture of the customer, shared by every team that talks to them.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="report">
+  <section class="soft" id="report">
     <div class="wrap report">
       <div>
         <p class="kicker">The monthly adoption report</p>
@@ -486,6 +462,34 @@
         <div class="bar"><span>Sales</span><i style="--w:78%"></i><span>78%</span></div>
         <div class="bar"><span>Customer success</span><i style="--w:55%"></i><span>55%</span></div>
         <p class="mock__alert"><b>Needs attention:</b> the report summary workflow isn't trusted yet. Next month: add a review step.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="how">
+    <div class="wrap">
+      <p class="kicker">How it works</p>
+      <h2>Built in steps, one team at a time.</h2>
+      <p class="intro">You see the whole system from day one. We build it in steps, so each one proves itself before the next.</p>
+      <div class="steps">
+        <div class="step">
+          <span class="step__n">Step 1 · Weeks 1–4</span>
+          <h3>Marketing</h3>
+          <p>We time a few of today's tasks, set up the shared knowledge base, and build the first workflows where marketing loses the most time.</p>
+          <p class="get"><b>You get:</b> the knowledge base, your first working workflows, and a baseline to measure against.</p>
+        </div>
+        <div class="step">
+          <span class="step__n">Step 2</span>
+          <h3>Sales</h3>
+          <p>Reps get an assistant that answers their questions from the knowledge base, and deal materials drafted from each call. What they hear on calls goes back to marketing.</p>
+          <p class="get"><b>You get:</b> answers and materials reps trust, and a loop from deals back to marketing.</p>
+        </div>
+        <div class="step">
+          <span class="step__n">Step 3</span>
+          <h3>Customer success</h3>
+          <p>Every new customer arrives with a handoff brief, QBRs are prepared from usage and results, and what customers say feeds the same system.</p>
+          <p class="get"><b>You get:</b> one picture of the customer, shared by every team that talks to them.</p>
+        </div>
       </div>
     </div>
   </section>
