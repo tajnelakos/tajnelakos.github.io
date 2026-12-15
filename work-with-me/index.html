@@ -133,6 +133,9 @@
   .node--core b { color: #fff; }
   .node--team { background: var(--orange-soft); border-color: #FFD3BF; }
   .node--human { border: 1.5px dashed var(--orange); }
+  .node--team ul { list-style: none; margin: 10px 0 0; padding: 0; text-align: left; }
+  .node--team li { font-size: 14px; color: var(--ink); background: var(--paper); border: 1px solid #FFD3BF; border-radius: 8px; padding: 7px 10px; margin-top: 6px; }
+  .node--team li::before { content: "→ "; color: var(--orange); font-family: var(--mono); }
   .arrow { text-align: center; color: var(--muted); font-family: var(--mono); font-size: 14px; }
   .loopnote { margin: 18px 0 0; font-size: 15px; color: var(--muted); text-align: center; }
   .loopnote b { color: var(--orange-ink); font-weight: 600; }
@@ -315,9 +318,15 @@
         <div class="node node--core"><b>AI workflows</b><small style="color:#BDBDBD">battlecards, case studies, rep Q&amp;A, deal materials, handoff briefs, business reviews</small></div>
         <div class="arrow">↓</div>
         <div class="flow__row flow__row--3">
-          <div class="node node--team"><b>Marketing</b></div>
-          <div class="node node--team"><b>Sales</b></div>
-          <div class="node node--team"><b>Customer success</b></div>
+          <div class="node node--team"><b>Sales</b>
+            <ul><li>Battlecard update</li><li>Pricing update in the deck</li><li>New case study available</li><li>Competitor analysis</li></ul>
+          </div>
+          <div class="node node--team"><b>Marketing</b>
+            <ul><li>Messaging update</li><li>Win/loss insights</li><li>New objections from calls</li><li>Outdated content flagged on the website</li></ul>
+          </div>
+          <div class="node node--team"><b>Customer success</b>
+            <ul><li>Handoff brief</li><li>Product update talking points</li><li>Pricing changes for 2027</li><li>QBR prep with usage and results</li></ul>
+          </div>
         </div>
         <div class="arrow">↓</div>
         <div class="node node--human"><b>A person checks and approves</b><small>AI drafts and suggests. People decide.</small></div>
