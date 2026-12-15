@@ -133,9 +133,13 @@
   .node--core b { color: #fff; }
   .node--team { background: var(--orange-soft); border-color: #FFD3BF; }
   .node--human { border: 1.5px dashed var(--orange); }
-  .node--team ul { list-style: none; margin: 10px 0 0; padding: 0; text-align: left; }
-  .node--team li { font-size: 14px; color: var(--ink); background: var(--paper); border: 1px solid #FFD3BF; border-radius: 8px; padding: 7px 10px; margin-top: 6px; }
-  .node--team li::before { content: "→ "; color: var(--orange); font-family: var(--mono); }
+  .lanes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .lane { display: flex; flex-direction: column; }
+  .lane__route { display: flex; align-items: stretch; gap: 10px; padding: 6px 0 10px 18%; flex: 1; }
+  .lane__arrow { display: flex; flex-direction: column; align-items: center; color: var(--orange); font-family: var(--mono); font-size: 14px; }
+  .lane__arrow::before { content: ""; flex: 1; width: 1.5px; background: var(--orange); opacity: .5; margin-bottom: 2px; }
+  .lane__route ul { list-style: none; margin: 0; padding: 4px 0; font-size: 13.5px; line-height: 1.35; color: var(--muted); }
+  .lane__route li + li { margin-top: 5px; }
   .arrow { text-align: center; color: var(--muted); font-family: var(--mono); font-size: 14px; }
   .loopnote { margin: 18px 0 0; font-size: 15px; color: var(--muted); text-align: center; }
   .loopnote b { color: var(--orange-ink); font-weight: 600; }
@@ -228,6 +232,8 @@
     .flow__row--4 { grid-template-columns: 1fr 1fr; }
     .flow__row--3 { grid-template-columns: 1fr; }
     .flow__row--sources { grid-template-columns: 1fr 1fr; }
+    .lanes { grid-template-columns: 1fr; gap: 6px; }
+    .lane__route { padding-left: 8px; }
     .top nav { display: none; }
     section { padding: 60px 0; }
   }
@@ -316,16 +322,18 @@
         <div class="node node--core"><b>Shared knowledge base</b><small style="color:#BDBDBD">positioning, messaging, personas, competitors, brand rules, design systems</small></div>
         <div class="arrow">↓</div>
         <div class="node node--core"><b>AI workflows</b><small style="color:#BDBDBD">battlecards, case studies, rep Q&amp;A, deal materials, handoff briefs, business reviews</small></div>
-        <div class="arrow">↓</div>
-        <div class="flow__row flow__row--3">
-          <div class="node node--team"><b>Sales</b>
-            <ul><li>Battlecard update</li><li>Pricing update in the deck</li><li>New case study available</li><li>Competitor analysis</li></ul>
+        <div class="lanes">
+          <div class="lane">
+            <div class="lane__route"><span class="lane__arrow">↓</span><ul><li>Battlecard update</li><li>Pricing update in the deck</li><li>New case study available</li><li>Competitor analysis</li></ul></div>
+            <div class="node node--team"><b>Sales</b></div>
           </div>
-          <div class="node node--team"><b>Marketing</b>
-            <ul><li>Messaging update</li><li>Win/loss insights</li><li>New objections from calls</li><li>Outdated content flagged on the website</li></ul>
+          <div class="lane">
+            <div class="lane__route"><span class="lane__arrow">↓</span><ul><li>Messaging update</li><li>Win/loss insights</li><li>New objections from calls</li><li>Outdated content flagged on the website</li></ul></div>
+            <div class="node node--team"><b>Marketing</b></div>
           </div>
-          <div class="node node--team"><b>Customer success</b>
-            <ul><li>Handoff brief</li><li>Product update talking points</li><li>Pricing changes for 2027</li><li>QBR prep with usage and results</li></ul>
+          <div class="lane">
+            <div class="lane__route"><span class="lane__arrow">↓</span><ul><li>Handoff brief</li><li>Product update talking points</li><li>Pricing changes for 2027</li><li>QBR prep with usage and results</li></ul></div>
+            <div class="node node--team"><b>Customer success</b></div>
           </div>
         </div>
         <div class="arrow">↓</div>
