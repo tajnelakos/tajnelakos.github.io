@@ -142,6 +142,10 @@
   .hub__team { fill: var(--orange-soft); stroke: #FFD3BF; }
   .hub__name { fill: var(--ink); font: 600 17px var(--sans); }
   .hub__out { fill: var(--muted); font: 400 15px var(--sans); }
+  .sig rect { stroke-width: 1.5; }
+  .sig--up rect { fill: #fff; stroke: var(--orange); }
+  .sig--back rect { fill: var(--orange-soft); stroke: var(--orange-ink); stroke-dasharray: 4 4; }
+  .sig text { font: 500 14px var(--sans); fill: var(--ink); }
   .hub__lbl { fill: var(--orange); font: 500 12px var(--mono); letter-spacing: .04em; }
   .hub__lbl--back { fill: var(--orange-ink); }
   .hub__h { fill: var(--orange); font: 500 11.5px var(--mono); letter-spacing: .08em; }
@@ -155,7 +159,7 @@
   .flow-mobile { display: none; }
   .lanes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
   .lane { display: flex; flex-direction: column; }
-  .lane__route { display: flex; align-items: stretch; gap: 10px; padding: 6px 0 10px 18%; flex: 1; }
+  .lane__route { display: flex; justify-content: center; padding: 4px 0 8px; height: 40px; }
   .lane__arrow { display: flex; flex-direction: column; align-items: center; color: var(--orange); font-family: var(--mono); font-size: 14px; }
   .lane__arrow::before { content: ""; flex: 1; width: 1.5px; background: var(--orange); opacity: .5; margin-bottom: 2px; }
   .lane__route ul { list-style: none; margin: 0; padding: 4px 0; font-size: 13.5px; line-height: 1.35; color: var(--muted); }
@@ -343,7 +347,7 @@
         </div>
         <p class="flow__more">…and anything else your team needs AI to get right.</p>
         <div class="hub" role="img" aria-label="The shared knowledge base in the middle sends each team its own outputs: sales, marketing and customer success.">
-          <svg viewBox="0 0 1040 730" xmlns="http://www.w3.org/2000/svg">
+          <svg id="hubSvg" viewBox="0 0 1040 660" xmlns="http://www.w3.org/2000/svg">
             <defs><marker id="hubArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#FF5A1F"/></marker><marker id="hubBack" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#C2410C"/></marker></defs>
             <line x1="520" y1="0" x2="520" y2="108" stroke="#9A9A9A" stroke-width="1.5" marker-end="url(#hubArrow)"/>
             <circle cx="520" cy="270" r="140" fill="#000"/>
@@ -361,15 +365,16 @@
             <rect x="20" y="242" width="206" height="56" rx="12" class="hub__team"/><text x="123" y="276" text-anchor="middle" class="hub__name">Sales</text>
             <rect x="814" y="242" width="206" height="56" rx="12" class="hub__team"/><text x="917" y="276" text-anchor="middle" class="hub__name">Marketing</text>
             <rect x="417" y="546" width="206" height="56" rx="12" class="hub__team"/><text x="520" y="580" text-anchor="middle" class="hub__name">Customer success</text>
-            <text x="20" y="330" text-anchor="start" class="hub__out">Battlecard update</text><text x="20" y="352" text-anchor="start" class="hub__out">Pricing update in the deck</text><text x="20" y="374" text-anchor="start" class="hub__out">New case study available</text><text x="20" y="396" text-anchor="start" class="hub__out">Competitor analysis</text>
-            <text x="1020" y="330" text-anchor="end" class="hub__out">Messaging update</text><text x="1020" y="352" text-anchor="end" class="hub__out">Win/loss insights</text><text x="1020" y="374" text-anchor="end" class="hub__out">New objections from calls</text><text x="1020" y="396" text-anchor="end" class="hub__out">Outdated content flagged on the website</text>
-            <text x="520" y="636" text-anchor="middle" class="hub__out">Handoff brief</text><text x="520" y="658" text-anchor="middle" class="hub__out">Product update talking points</text><text x="520" y="680" text-anchor="middle" class="hub__out">Pricing changes for 2027</text><text x="520" y="702" text-anchor="middle" class="hub__out">QBR prep with usage and results</text>
+            
+            
+            
             <text x="296" y="247" text-anchor="middle" class="hub__lbl hub__lbl--back">Learnings</text>
             <text x="296" y="303" text-anchor="middle" class="hub__lbl">Updates</text>
             <text x="744" y="247" text-anchor="middle" class="hub__lbl hub__lbl--back">Learnings</text>
             <text x="744" y="303" text-anchor="middle" class="hub__lbl">Updates</text>
             <text x="496" y="492" text-anchor="end" class="hub__lbl hub__lbl--back">Learnings</text>
             <text x="544" y="492" text-anchor="start" class="hub__lbl">Updates</text>
+          <g id="hubSignals"></g>
           </svg>
         </div>
         <div class="flow-mobile">
@@ -379,15 +384,15 @@
         <div class="node node--core"><b>AI workflows</b><small style="color:#BDBDBD">battlecards, case studies, rep Q&amp;A, deal materials, handoff briefs, business reviews</small></div>
         <div class="lanes">
           <div class="lane">
-            <div class="lane__route"><span class="lane__arrow">↓</span><ul><li>Battlecard update</li><li>Pricing update in the deck</li><li>New case study available</li><li>Competitor analysis</li></ul></div>
+            <div class="lane__route"><span class="lane__arrow">↓</span></div>
             <div class="node node--team"><b>Sales</b></div>
           </div>
           <div class="lane">
-            <div class="lane__route"><span class="lane__arrow">↓</span><ul><li>Messaging update</li><li>Win/loss insights</li><li>New objections from calls</li><li>Outdated content flagged on the website</li></ul></div>
+            <div class="lane__route"><span class="lane__arrow">↓</span></div>
             <div class="node node--team"><b>Marketing</b></div>
           </div>
           <div class="lane">
-            <div class="lane__route"><span class="lane__arrow">↓</span><ul><li>Handoff brief</li><li>Product update talking points</li><li>Pricing changes for 2027</li><li>QBR prep with usage and results</li></ul></div>
+            <div class="lane__route"><span class="lane__arrow">↓</span></div>
             <div class="node node--team"><b>Customer success</b></div>
           </div>
         </div>
@@ -616,5 +621,60 @@
   </div>
 </footer>
 
+
+<script>
+(function(){
+  var g=document.getElementById('hubSignals'); if(!g) return;
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var NS='http://www.w3.org/2000/svg';
+  var R={
+    sales:{up:[[364,284],[230,284]], back:[[226,256],[362,256]], pill:[123,330]},
+    marketing:{up:[[676,284],[810,284]], back:[[814,256],[678,256]], pill:[917,330]},
+    cs:{up:[[534,426],[534,542]], back:[[506,546],[506,428]], pill:[520,632]}
+  };
+  var seq=[
+    ['sales','up','Battlecard update'],['cs','back','Customer feedback'],
+    ['marketing','up','Messaging update'],['sales','back','New objection heard'],
+    ['cs','up','Handoff brief'],['marketing','back','Campaign results'],
+    ['sales','up','Pricing update in the deck'],['cs','back','Feature request'],
+    ['marketing','up','Outdated page flagged'],['sales','back','Lost deal: the reason'],
+    ['cs','up','Pricing changes for 2027'],['marketing','back','Customer interview notes'],
+    ['sales','up','New case study ready'],['cs','up','QBR prep ready']
+  ];
+  var k=0, TOTAL=3000, MOVE=1100;
+  function ease(p){return p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;}
+  function launch(){
+    var it=seq[k++%seq.length], team=it[0], dir=it[1], r=R[team], path=r[dir];
+    var dot=document.createElementNS(NS,'circle'); dot.setAttribute('r',6);
+    dot.setAttribute('fill', dir==='up' ? '#FF5A1F' : '#C2410C'); dot.style.opacity=0;
+    var pill=document.createElementNS(NS,'g'); pill.setAttribute('class','sig sig--'+dir);
+    var rc=document.createElementNS(NS,'rect'), t=document.createElementNS(NS,'text');
+    t.textContent=(dir==='up'?'→ ':'↺ ')+it[2]; t.setAttribute('text-anchor','middle'); t.setAttribute('dy','5');
+    pill.appendChild(rc); pill.appendChild(t); g.appendChild(pill); g.appendChild(dot);
+    var w=t.getComputedTextLength()+28;
+    rc.setAttribute('x',-w/2); rc.setAttribute('y',-16); rc.setAttribute('width',w); rc.setAttribute('height',32); rc.setAttribute('rx',16);
+    var px=r.pill[0]; if(team==='sales') px=Math.max(px,20+w/2); if(team==='marketing') px=Math.min(px,1020-w/2);
+    pill.setAttribute('transform','translate('+px+','+r.pill[1]+')'); pill.style.opacity=0;
+    var moveStart = dir==='up' ? 0 : 900, pillStart = dir==='up' ? MOVE-150 : 0, t0=null;
+    function step(ts){
+      if(!t0) t0=ts; var el=ts-t0;
+      var mp=Math.min(Math.max((el-moveStart)/MOVE,0),1);
+      var e=ease(mp), a=path[0], b=path[1];
+      dot.setAttribute('cx',a[0]+(b[0]-a[0])*e); dot.setAttribute('cy',a[1]+(b[1]-a[1])*e);
+      dot.style.opacity = (el<moveStart||mp>=1) ? 0 : (mp<.1?mp/.1:(mp>.9?(1-mp)/.1:1));
+      var pe=el-pillStart, pd = dir==='up' ? TOTAL-pillStart : moveStart+MOVE*.6;
+      pill.style.opacity = pe<0 ? 0 : (pe<250 ? pe/250 : (pe>pd-300 ? Math.max((pd-pe)/300,0) : 1));
+      if(el<Math.max(TOTAL, moveStart+MOVE)) requestAnimationFrame(step); else { g.removeChild(dot); g.removeChild(pill); }
+    }
+    requestAnimationFrame(step);
+  }
+  var timer=null;
+  function start(){ if(!timer){ launch(); timer=setInterval(launch,1500);} }
+  function stop(){ clearInterval(timer); timer=null; }
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(function(es){ es.forEach(function(e){ e.isIntersecting?start():stop(); }); }).observe(document.getElementById('hubSvg'));
+  } else start();
+})();
+</script>
 </body>
 </html>
