@@ -142,6 +142,14 @@
   .hub__team { fill: var(--orange-soft); stroke: #FFD3BF; }
   .hub__name { fill: var(--ink); font: 600 17px var(--sans); }
   .hub__out { fill: var(--muted); font: 400 15px var(--sans); }
+  .hub__h { fill: var(--orange); font: 500 11.5px var(--mono); letter-spacing: .08em; }
+  .hub__h--back { fill: var(--orange-ink); }
+  .hub__out--back { fill: var(--ink); }
+  .hub__legend { display: flex; justify-content: center; gap: 28px; flex-wrap: wrap; margin: 6px 0 0; font-size: 14px; color: var(--muted); }
+  .hub__legend span::before { content: ""; display: inline-block; width: 28px; vertical-align: middle; margin-right: 8px; border-top: 1.5px solid var(--orange); }
+  .hub__legend span.back::before { border-top: 1.5px dashed var(--orange-ink); }
+  .lane__back { margin: 8px 0 0; font-size: 13.5px; color: var(--ink); }
+  .lane__back b { color: var(--orange-ink); font-weight: 600; }
   .flow-mobile { display: none; }
   .lanes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
   .lane { display: flex; flex-direction: column; }
@@ -320,7 +328,7 @@
       <h2>One source of truth. Every team works from it.</h2>
       <p class="intro">What you know about your product, customers and market goes into one knowledge base that AI can read. The workflows built on it serve marketing, sales and customer success. What those teams learn goes back in, after a person checks it.</p>
       <div class="flow" aria-label="Diagram of the system">
-        <p class="flow__label">What goes into the knowledge base</p>
+        <p class="flow__label">What the knowledge base holds</p>
         <div class="flow__row flow__row--4 flow__row--sources">
           <div class="node"><b>Positioning and messaging</b></div>
           <div class="node"><b>ICP and personas</b></div>
@@ -330,32 +338,32 @@
           <div class="node"><b>Brand guidelines</b></div>
           <div class="node"><b>Design systems</b></div>
           <div class="node"><b>Win/loss analysis</b></div>
-          <div class="node"><b>CRM and sales calls</b></div>
-          <div class="node"><b>Customer interviews</b></div>
-          <div class="node"><b>Customer success calls and feedback</b></div>
-          <div class="node"><b>Product usage</b></div>
         </div>
-        <p class="flow__more">…and wherever else your team keeps what it knows.</p>
+        <p class="flow__more">…and anything else your team needs AI to get right.</p>
         <div class="hub" role="img" aria-label="The shared knowledge base in the middle sends each team its own outputs: sales, marketing and customer success.">
-          <svg viewBox="0 0 1040 730" xmlns="http://www.w3.org/2000/svg">
-            <defs><marker id="hubArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#FF5A1F"/></marker></defs>
-            <line x1="520" y1="0" x2="520" y2="120" stroke="#9A9A9A" stroke-width="1.5" marker-end="url(#hubArrow)" class="hub__in"/>
+          <svg viewBox="0 0 1040 860" xmlns="http://www.w3.org/2000/svg">
+            <defs><marker id="hubArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#FF5A1F"/></marker><marker id="hubBack" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#C2410C"/></marker></defs>
+            <line x1="520" y1="0" x2="520" y2="108" stroke="#9A9A9A" stroke-width="1.5" marker-end="url(#hubArrow)"/>
             <circle cx="520" cy="270" r="140" fill="#000"/>
             <circle cx="520" cy="270" r="156" fill="none" stroke="#FF5A1F" stroke-width="1.5" stroke-dasharray="4 6" opacity=".6"/>
             <text x="520" y="238" text-anchor="middle" class="hub__title">Shared</text>
             <text x="520" y="266" text-anchor="middle" class="hub__title">knowledge base</text>
             <text x="520" y="296" text-anchor="middle" class="hub__sub">+ AI workflows</text>
             <text x="520" y="330" text-anchor="middle" class="hub__note">A person approves every change</text>
-            <line x1="364" y1="270" x2="232" y2="270" stroke="#FF5A1F" stroke-width="1.5" marker-end="url(#hubArrow)"/>
-            <line x1="676" y1="270" x2="808" y2="270" stroke="#FF5A1F" stroke-width="1.5" marker-end="url(#hubArrow)"/>
-            <line x1="520" y1="426" x2="520" y2="540" stroke="#FF5A1F" stroke-width="1.5" marker-end="url(#hubArrow)"/>
+            <line x1="364" y1="284" x2="232" y2="284" stroke="#FF5A1F" stroke-width="1.5" marker-end="url(#hubArrow)"/>
+            <line x1="228" y1="256" x2="362" y2="256" stroke="#C2410C" stroke-width="1.5" stroke-dasharray="5 5" marker-end="url(#hubBack)"/>
+            <line x1="676" y1="284" x2="808" y2="284" stroke="#FF5A1F" stroke-width="1.5" marker-end="url(#hubArrow)"/>
+            <line x1="812" y1="256" x2="678" y2="256" stroke="#C2410C" stroke-width="1.5" stroke-dasharray="5 5" marker-end="url(#hubBack)"/>
+            <line x1="534" y1="426" x2="534" y2="540" stroke="#FF5A1F" stroke-width="1.5" marker-end="url(#hubArrow)"/>
+            <line x1="506" y1="544" x2="506" y2="428" stroke="#C2410C" stroke-width="1.5" stroke-dasharray="5 5" marker-end="url(#hubBack)"/>
             <rect x="20" y="242" width="206" height="56" rx="12" class="hub__team"/><text x="123" y="276" text-anchor="middle" class="hub__name">Sales</text>
             <rect x="814" y="242" width="206" height="56" rx="12" class="hub__team"/><text x="917" y="276" text-anchor="middle" class="hub__name">Marketing</text>
             <rect x="417" y="546" width="206" height="56" rx="12" class="hub__team"/><text x="520" y="580" text-anchor="middle" class="hub__name">Customer success</text>
-            <text x="20" y="330" text-anchor="start" class="hub__out">Battlecard update</text><text x="20" y="352" text-anchor="start" class="hub__out">Pricing update in the deck</text><text x="20" y="374" text-anchor="start" class="hub__out">New case study available</text><text x="20" y="396" text-anchor="start" class="hub__out">Competitor analysis</text>
-            <text x="1020" y="330" text-anchor="end" class="hub__out">Messaging update</text><text x="1020" y="352" text-anchor="end" class="hub__out">Win/loss insights</text><text x="1020" y="374" text-anchor="end" class="hub__out">New objections from calls</text><text x="1020" y="396" text-anchor="end" class="hub__out">Outdated content flagged on the website</text>
-            <text x="520" y="634" text-anchor="middle" class="hub__out">Handoff brief</text><text x="520" y="656" text-anchor="middle" class="hub__out">Product update talking points</text><text x="520" y="678" text-anchor="middle" class="hub__out">Pricing changes for 2027</text><text x="520" y="700" text-anchor="middle" class="hub__out">QBR prep with usage and results</text>
+            <text x="20" y="330" text-anchor="start" class="hub__h">GETS</text><text x="20" y="354" text-anchor="start" class="hub__out">Battlecard update</text><text x="20" y="376" text-anchor="start" class="hub__out">Pricing update in the deck</text><text x="20" y="398" text-anchor="start" class="hub__out">New case study available</text><text x="20" y="420" text-anchor="start" class="hub__out">Competitor analysis</text><text x="20" y="460" text-anchor="start" class="hub__h hub__h--back">SENDS BACK</text><text x="20" y="484" text-anchor="start" class="hub__out hub__out--back">Sales calls and CRM notes</text><text x="20" y="506" text-anchor="start" class="hub__out hub__out--back">Objections and win/loss reasons</text>
+            <text x="1020" y="330" text-anchor="end" class="hub__h">GETS</text><text x="1020" y="354" text-anchor="end" class="hub__out">Messaging update</text><text x="1020" y="376" text-anchor="end" class="hub__out">Win/loss insights</text><text x="1020" y="398" text-anchor="end" class="hub__out">New objections from calls</text><text x="1020" y="420" text-anchor="end" class="hub__out">Outdated content flagged on the website</text><text x="1020" y="460" text-anchor="end" class="hub__h hub__h--back">SENDS BACK</text><text x="1020" y="484" text-anchor="end" class="hub__out hub__out--back">Customer interviews</text><text x="1020" y="506" text-anchor="end" class="hub__out hub__out--back">Campaign and content results</text>
+            <text x="520" y="636" text-anchor="middle" class="hub__h">GETS</text><text x="520" y="660" text-anchor="middle" class="hub__out">Handoff brief</text><text x="520" y="682" text-anchor="middle" class="hub__out">Product update talking points</text><text x="520" y="704" text-anchor="middle" class="hub__out">Pricing changes for 2027</text><text x="520" y="726" text-anchor="middle" class="hub__out">QBR prep with usage and results</text><text x="520" y="766" text-anchor="middle" class="hub__h hub__h--back">SENDS BACK</text><text x="520" y="790" text-anchor="middle" class="hub__out hub__out--back">Customer success calls and feedback</text><text x="520" y="812" text-anchor="middle" class="hub__out hub__out--back">Product usage</text>
           </svg>
+          <p class="hub__legend"><span>What each team gets</span><span class="back">What it sends back, after a person checks it</span></p>
         </div>
         <div class="flow-mobile">
         <div class="arrow">↓</div>
@@ -366,21 +374,24 @@
           <div class="lane">
             <div class="lane__route"><span class="lane__arrow">↓</span><ul><li>Battlecard update</li><li>Pricing update in the deck</li><li>New case study available</li><li>Competitor analysis</li></ul></div>
             <div class="node node--team"><b>Sales</b></div>
+            <p class="lane__back"><b>↻ Sends back:</b> Sales calls and CRM notes, objections and win/loss reasons</p>
           </div>
           <div class="lane">
             <div class="lane__route"><span class="lane__arrow">↓</span><ul><li>Messaging update</li><li>Win/loss insights</li><li>New objections from calls</li><li>Outdated content flagged on the website</li></ul></div>
             <div class="node node--team"><b>Marketing</b></div>
+            <p class="lane__back"><b>↻ Sends back:</b> Customer interviews, campaign and content results</p>
           </div>
           <div class="lane">
             <div class="lane__route"><span class="lane__arrow">↓</span><ul><li>Handoff brief</li><li>Product update talking points</li><li>Pricing changes for 2027</li><li>QBR prep with usage and results</li></ul></div>
             <div class="node node--team"><b>Customer success</b></div>
+            <p class="lane__back"><b>↻ Sends back:</b> Customer success calls and feedback, product usage</p>
           </div>
         </div>
         <div class="arrow">↓</div>
         <div class="node node--human"><b>A person checks and approves</b><small>AI drafts and suggests. People decide.</small></div>
         </div>
       </div>
-      <p class="loopnote"><b>↻ What sales and customer success learn goes back into the knowledge base,</b> so every team's materials stay current.</p>
+      <p class="loopnote"><b>↻ What every team learns goes back into the knowledge base,</b> so the next battlecard, deck and brief starts from what is true today.</p>
     </div>
   </section>
 
