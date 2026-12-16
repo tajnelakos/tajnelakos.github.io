@@ -649,7 +649,7 @@
     ['cs','up','Pricing changes for 2027'],['marketing','back','Customer interview notes'],
     ['sales','up','New case study ready'],['cs','up','QBR prep ready']
   ];
-  var k=0, TOTAL=3000, MOVE=1100;
+  var k=0, TOTAL=2000, MOVE=650;
   function ease(p){return p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;}
   function launch(){
     var it=seq[k++%seq.length], team=it[0], dir=it[1], r=R[team], path=r[dir];
@@ -663,7 +663,7 @@
     rc.setAttribute('x',-w/2); rc.setAttribute('y',-16); rc.setAttribute('width',w); rc.setAttribute('height',32); rc.setAttribute('rx',16);
     var px=r.pill[0]; if(team==='sales') px=Math.max(px,20+w/2); if(team==='marketing') px=Math.min(px,1020-w/2);
     pill.setAttribute('transform','translate('+px+','+r.pill[1]+')'); pill.style.opacity=0;
-    var moveStart = dir==='up' ? 0 : 900, pillStart = dir==='up' ? MOVE-150 : 0, t0=null;
+    var moveStart = dir==="up" ? 0 : 550, pillStart = dir==="up" ? MOVE-100 : 0, t0=null;
     function step(ts){
       if(!t0) t0=ts; var el=ts-t0;
       var mp=Math.min(Math.max((el-moveStart)/MOVE,0),1);
@@ -677,7 +677,7 @@
     requestAnimationFrame(step);
   }
   var timer=null;
-  function start(){ if(!timer){ launch(); timer=setInterval(launch,1500);} }
+  function start(){ if(!timer){ launch(); timer=setInterval(launch,1000);} }
   function stop(){ clearInterval(timer); timer=null; }
   if('IntersectionObserver' in window){
     new IntersectionObserver(function(es){ es.forEach(function(e){ e.isIntersecting?start():stop(); }); }).observe(document.getElementById('hubSvg'));
