@@ -146,6 +146,12 @@
   .node--core b { color: #fff; }
   .node--team { background: var(--orange-soft); border-color: #FFD3BF; }
   .node--human { border: 1.5px dashed var(--orange); }
+  .kb-list { display: none; }
+  .kbp rect { fill: #151515; stroke: #333; }
+  .kbp text { fill: #8E8E8E; font: 400 12.5px var(--sans); }
+  .hub__ring { transform-origin: 520px 250px; transform-box: view-box; animation: hubspin 80s linear infinite; }
+  @keyframes hubspin { to { transform: rotate(360deg); } }
+  @media (prefers-reduced-motion: reduce) { .hub__ring { animation: none; } }
   .hub { margin: 4px 0 0; }
   .hub svg { width: 100%; height: auto; display: block; overflow: visible; }
   .hub__title { fill: #fff; font: 600 23px var(--sans); letter-spacing: -0.01em; }
@@ -263,6 +269,7 @@
 
   @media (max-width: 860px) {
     .hub { display: none; }
+    .kb-list { display: block; }
     .flow-mobile { display: grid; gap: 14px; }
     .hero__grid, .report, .about { grid-template-columns: 1fr; }
     .hero__fig { order: -1; max-width: 240px; margin: 0 auto 8px; }
@@ -355,6 +362,7 @@
       <h2>One source of truth. Every team works from it.</h2>
       <p class="intro">What you know about your product, customers and market goes into one knowledge base that AI can read. The workflows built on it serve marketing, sales and customer success. What those teams learn goes back in, after a person checks it.</p>
       <div class="flow" aria-label="Diagram of the system">
+        <div class="kb-list">
         <p class="flow__label">What the knowledge base holds</p>
         <div class="flow__row flow__row--4 flow__row--sources">
           <div class="node"><b>Positioning and messaging</b></div>
@@ -367,35 +375,42 @@
           <div class="node"><b>Win/loss analysis</b></div>
         </div>
         <p class="flow__more">…and anything else your team needs AI to get right.</p>
+        </div>
         <div class="hub" role="img" aria-label="The shared knowledge base in the middle sends each team its own outputs: sales, marketing and customer success.">
-          <svg id="hubSvg" viewBox="0 0 1040 660" xmlns="http://www.w3.org/2000/svg">
-            <defs><marker id="hubArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#FF5A1F"/></marker><marker id="hubBack" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#C2410C"/></marker></defs>
-            <line x1="520" y1="0" x2="520" y2="108" stroke="#9A9A9A" stroke-width="1.5" marker-end="url(#hubArrow)"/>
-            <circle cx="520" cy="270" r="140" fill="#000"/>
-            <circle cx="520" cy="270" r="156" fill="none" stroke="#FF5A1F" stroke-width="1.5" stroke-dasharray="4 6" opacity=".6"/>
-            <text x="520" y="238" text-anchor="middle" class="hub__title">Shared</text>
-            <text x="520" y="266" text-anchor="middle" class="hub__title">knowledge base</text>
-            <text x="520" y="296" text-anchor="middle" class="hub__sub">+ AI workflows</text>
-            <text x="520" y="330" text-anchor="middle" class="hub__note">A person approves every change</text>
-            <line x1="364" y1="284" x2="232" y2="284" stroke="#FF5A1F" stroke-width="1.5" marker-end="url(#hubArrow)"/>
-            <line x1="228" y1="256" x2="362" y2="256" stroke="#C2410C" stroke-width="1.5" stroke-dasharray="5 5" marker-end="url(#hubBack)"/>
-            <line x1="676" y1="284" x2="808" y2="284" stroke="#FF5A1F" stroke-width="1.5" marker-end="url(#hubArrow)"/>
-            <line x1="812" y1="256" x2="678" y2="256" stroke="#C2410C" stroke-width="1.5" stroke-dasharray="5 5" marker-end="url(#hubBack)"/>
-            <line x1="534" y1="426" x2="534" y2="540" stroke="#FF5A1F" stroke-width="1.5" marker-end="url(#hubArrow)"/>
-            <line x1="506" y1="544" x2="506" y2="428" stroke="#C2410C" stroke-width="1.5" stroke-dasharray="5 5" marker-end="url(#hubBack)"/>
-            <rect x="20" y="242" width="206" height="56" rx="12" class="hub__team"/><text x="123" y="276" text-anchor="middle" class="hub__name">Sales</text>
-            <rect x="814" y="242" width="206" height="56" rx="12" class="hub__team"/><text x="917" y="276" text-anchor="middle" class="hub__name">Marketing</text>
-            <rect x="417" y="546" width="206" height="56" rx="12" class="hub__team"/><text x="520" y="580" text-anchor="middle" class="hub__name">Customer success</text>
-            
-            
-            
-            <text x="296" y="247" text-anchor="middle" class="hub__lbl hub__lbl--back">Learnings</text>
-            <text x="296" y="303" text-anchor="middle" class="hub__lbl">Updates</text>
-            <text x="744" y="247" text-anchor="middle" class="hub__lbl hub__lbl--back">Learnings</text>
-            <text x="744" y="303" text-anchor="middle" class="hub__lbl">Updates</text>
-            <text x="496" y="492" text-anchor="end" class="hub__lbl hub__lbl--back">Learnings</text>
-            <text x="544" y="492" text-anchor="start" class="hub__lbl">Updates</text>
-          <g id="hubSignals"></g>
+          <svg id="hubSvg" viewBox="0 0 1040 610" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <marker id="hubArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#FF5A1F"/></marker>
+              <marker id="hubBack" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#C2410C"/></marker>
+              <radialGradient id="hubGlow" cx="50%" cy="38%" r="65%"><stop offset="0" stop-color="#262626"/><stop offset=".7" stop-color="#0a0a0a"/><stop offset="1" stop-color="#000"/></radialGradient>
+              <radialGradient id="hubHalo" cx="50%" cy="50%" r="50%"><stop offset=".6" stop-color="#FF5A1F" stop-opacity=".16"/><stop offset="1" stop-color="#FF5A1F" stop-opacity="0"/></radialGradient>
+            </defs>
+            <circle cx="520" cy="250" r="228" fill="url(#hubHalo)"/>
+            <g class="hub__ring"><circle cx="520" cy="250" r="184" fill="none" stroke="#FF5A1F" stroke-width="1.5" stroke-dasharray="3 7" opacity=".7"/></g>
+            <circle cx="520" cy="250" r="168" fill="url(#hubGlow)"/>
+            <circle cx="520" cy="250" r="168" fill="none" stroke="#2a2a2a"/>
+            <g class="kbp"><rect x="398" y="125" width="100" height="26" rx="13"/><text x="448" y="142" text-anchor="middle">Positioning</text></g><g class="kbp"><rect x="506" y="125" width="136" height="26" rx="13"/><text x="574" y="142" text-anchor="middle">ICP and personas</text></g>
+            <g class="kbp"><rect x="383" y="161" width="100" height="26" rx="13"/><text x="433" y="178" text-anchor="middle">Competitors</text></g><g class="kbp"><rect x="491" y="161" width="72" height="26" rx="13"/><text x="527" y="178" text-anchor="middle">Pricing</text></g><g class="kbp"><rect x="571" y="161" width="86" height="26" rx="13"/><text x="614" y="178" text-anchor="middle">Use cases</text></g>
+            <text x="520" y="226" text-anchor="middle" class="hub__title">Shared</text>
+            <text x="520" y="254" text-anchor="middle" class="hub__title">knowledge base</text>
+            <text x="520" y="282" text-anchor="middle" class="hub__sub">+ AI workflows</text>
+            <g class="kbp"><rect x="383" y="301" width="58" height="26" rx="13"/><text x="412" y="318" text-anchor="middle">Brand</text></g><g class="kbp"><rect x="449" y="301" width="121" height="26" rx="13"/><text x="509" y="318" text-anchor="middle">Design systems</text></g><g class="kbp"><rect x="578" y="301" width="79" height="26" rx="13"/><text x="617" y="318" text-anchor="middle">Win/loss</text></g>
+            <text x="520" y="362" text-anchor="middle" class="hub__note">A person approves every change</text>
+            <line x1="336" y1="264" x2="232" y2="264" stroke="#FF5A1F" stroke-width="1.5" marker-end="url(#hubArrow)"/>
+            <line x1="228" y1="236" x2="334" y2="236" stroke="#C2410C" stroke-width="1.5" stroke-dasharray="5 5" marker-end="url(#hubBack)"/>
+            <line x1="704" y1="264" x2="808" y2="264" stroke="#FF5A1F" stroke-width="1.5" marker-end="url(#hubArrow)"/>
+            <line x1="812" y1="236" x2="706" y2="236" stroke="#C2410C" stroke-width="1.5" stroke-dasharray="5 5" marker-end="url(#hubBack)"/>
+            <line x1="534" y1="434" x2="534" y2="500" stroke="#FF5A1F" stroke-width="1.5" marker-end="url(#hubArrow)"/>
+            <line x1="506" y1="504" x2="506" y2="436" stroke="#C2410C" stroke-width="1.5" stroke-dasharray="5 5" marker-end="url(#hubBack)"/>
+            <rect x="20" y="222" width="206" height="56" rx="12" class="hub__team"/><text x="123" y="256" text-anchor="middle" class="hub__name">Sales</text>
+            <rect x="814" y="222" width="206" height="56" rx="12" class="hub__team"/><text x="917" y="256" text-anchor="middle" class="hub__name">Marketing</text>
+            <rect x="417" y="506" width="206" height="56" rx="12" class="hub__team"/><text x="520" y="540" text-anchor="middle" class="hub__name">Customer success</text>
+            <text x="284" y="227" text-anchor="middle" class="hub__lbl hub__lbl--back">Learnings</text>
+            <text x="284" y="283" text-anchor="middle" class="hub__lbl">Updates</text>
+            <text x="756" y="227" text-anchor="middle" class="hub__lbl hub__lbl--back">Learnings</text>
+            <text x="756" y="283" text-anchor="middle" class="hub__lbl">Updates</text>
+            <text x="496" y="482" text-anchor="end" class="hub__lbl hub__lbl--back">Learnings</text>
+            <text x="544" y="482" text-anchor="start" class="hub__lbl">Updates</text>
+            <g id="hubSignals"></g>
           </svg>
         </div>
         <div class="flow-mobile">
@@ -622,9 +637,9 @@
   if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   var NS='http://www.w3.org/2000/svg';
   var R={
-    sales:{up:[[364,284],[230,284]], back:[[226,256],[362,256]], pill:[123,330]},
-    marketing:{up:[[676,284],[810,284]], back:[[814,256],[678,256]], pill:[917,330]},
-    cs:{up:[[534,426],[534,542]], back:[[506,546],[506,428]], pill:[520,632]}
+    sales:{up:[[336,264],[230,264]], back:[[226,236],[334,236]], pill:[123,306]},
+    marketing:{up:[[704,264],[810,264]], back:[[814,236],[706,236]], pill:[917,306]},
+    cs:{up:[[534,434],[534,502]], back:[[506,506],[506,436]], pill:[520,590]}
   };
   var seq=[
     ['sales','up','Battlecard update'],['cs','back','Customer feedback'],
