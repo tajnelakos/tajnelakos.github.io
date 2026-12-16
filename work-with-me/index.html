@@ -412,6 +412,7 @@
           <div class="ek" data-k="comp"><b>Competitors</b><span>Updated</span></div>
           <div class="ek" data-k="price"><b>Product and pricing</b><span>Updated</span></div>
           <div class="ek" data-k="brand"><b>Brand and design system</b><span>Updated</span></div>
+          <div class="ek" data-k="cust"><b>Customers</b><span>Updated</span></div>
           <div class="ek" data-k="wl"><b>Win/loss and feedback</b><span>Updated</span></div>
         </div>
         <div class="engine__core">
@@ -630,7 +631,7 @@
   E.querySelectorAll('.ek').forEach(function(el){ kbEl[el.dataset.k]=el; });
   E.querySelectorAll('.et').forEach(function(el){ teamEl[el.dataset.t]=el; });
   var NAMES={sales:'Sales',marketing:'Marketing',cs:'CS'};
-  var KBN={pos:'Positioning',icp:'ICP and personas',comp:'Competitors',price:'Product and pricing',brand:'Brand',wl:'Win/loss'};
+  
   function horiz(){ return window.innerWidth>860; }
   function pt(el,side){
     var r=el.getBoundingClientRect(), e=E.getBoundingClientRect();
@@ -671,14 +672,14 @@
   }
   function names(arr){ return arr.map(function(t){return NAMES[t];}).join(' + '); }
   var S=[
-    {label:'New competitor analysis', kb:'comp', out:['sales','marketing','cs'], ev:{sales:'Competitor analysis ready',marketing:'Competitor analysis ready',cs:'Competitor analysis ready'}},
-    {label:'New objection heard', team:'sales', kb:'pos', out:['marketing'], ev:{sales:'Logged: “We already have a data team”',marketing:'New objection to answer'}},
-    {label:'Battlecard update', kb:'comp', out:['sales','marketing'], ev:{sales:'Battlecard updated',marketing:'Battlecard change to review'}},
-    {label:'New pricing for 2027', team:'marketing', kb:'price', out:['sales','cs'], ev:{marketing:'Shared the 2027 pricing',sales:'Deck pricing updated',cs:'2027 pricing talking points'}},
-    {label:'Sales handoff brief', kb:'icp', out:['cs'], ev:{cs:'Handoff brief: new customer'}},
-    {label:'Customer feedback', team:'cs', kb:'wl', out:['marketing'], ev:{cs:'Shared customer feedback',marketing:'Feedback themes this week'}},
-    {label:'Messaging update', kb:'pos', out:['sales','marketing','cs'], ev:{sales:'New talk track',marketing:'Messaging updated',cs:'New customer wording'}},
-    {label:'Lost deal: the reason', team:'sales', kb:'wl', out:[], ev:{sales:'Logged a lost deal'}}
+    {label:'Competitor cut prices', sub:'Found in the competitor analysis', kb:'comp', out:['sales','marketing'], ev:{sales:'Battlecard updated',marketing:'Check the comparison page'}},
+    {label:'New pricing approved', sub:'Marketing → Product and pricing', team:'marketing', kb:'price', out:['sales','cs'], ev:{marketing:'Shared the new pricing',sales:'New prices in every deck',cs:'Talking points for renewals'}},
+    {label:'Rep needs a proposal today', sub:'Positioning + Pricing + Brand → Sales', pull:'sales', kbs:['pos','price','brand'], ev:{sales:'Needs a proposal today'}, done:'On-brand proposal, current prices'},
+    {label:'New logo and brand', sub:'Marketing → Brand and design system', team:'marketing', kb:'brand', out:['sales','cs'], ev:{marketing:'Shared the new brand',sales:'Decks and one-pagers on the new brand',cs:'QBR template updated'}},
+    {label:'Deal closed', sub:'Sales → Customers', team:'sales', kb:'cust', out:['cs'], ev:{sales:'Closed a new customer',cs:'Handoff brief ready'}},
+    {label:'New product launch', sub:'Marketing → Positioning', team:'marketing', kb:'pos', out:['sales','cs'], ev:{marketing:'Launched a new product',sales:'Talk track and one-pager',cs:'What to tell customers'}},
+    {label:'Deal lost on price', sub:'Sales → Win/loss', team:'sales', kb:'wl', out:['marketing'], ev:{sales:'Lost a deal on price',marketing:'Messaging to adjust'}},
+    {label:'Customer at risk', sub:'Customer success → Win/loss', team:'cs', kb:'wl', out:['marketing','sales'], ev:{cs:'Flagged a customer at risk',marketing:'Why customers leave',sales:'Why customers leave'}}
   ];
   var defaults={}; Object.keys(teamEl).forEach(function(t){ defaults[t]=teamEl[t].querySelector('span').textContent; });
   function setTeam(t,on,txt){ teamEl[t].classList.toggle('is-on',on); teamEl[t].querySelector('span').textContent= on&&txt ? txt : defaults[t]; }
@@ -690,19 +691,25 @@
   }
   var DUR=750, visible=false, running=false, i=0;
   async function play(s){
-    core.classList.add('is-busy'); statusB.textContent=s.label;
-    if(s.team){
-      setTeam(s.team,true,s.ev[s.team]); statusS.textContent=NAMES[s.team]+' → knowledge base';
-      await sleep(350); await travel(teamW[s.team],true,DUR);
+    core.classList.add('is-busy'); statusB.textContent=s.label; statusS.textContent=s.sub;
+    if(s.pull){
+      setTeam(s.pull,true,s.ev[s.pull]); await sleep(400);
+      await travel(teamW[s.pull],true,DUR);
+      s.kbs.forEach(function(k){ kbEl[k].classList.add('is-on'); });
+      await Promise.all(s.kbs.map(function(k){ return travel(kbW[k],false,DUR); }));
+      await travel(teamW[s.pull],false,DUR); setTeam(s.pull,true,s.done);
+    } else if(s.team){
+      setTeam(s.team,true,s.ev[s.team]); await sleep(400);
+      await travel(teamW[s.team],true,DUR);
       await travel(kbW[s.kb],true,DUR); kbEl[s.kb].classList.add('is-on','is-updated');
-      if(s.out.length){ await sleep(300); statusS.textContent='→ '+names(s.out); await Promise.all(s.out.map(function(t){ return travel(teamW[t],false,DUR); })); s.out.forEach(function(t){ setTeam(t,true,s.ev[t]); }); }
+      if(s.out.length){ await sleep(250); await Promise.all(s.out.map(function(t){ return travel(teamW[t],false,DUR); })); s.out.forEach(function(t){ setTeam(t,true,s.ev[t]); }); }
     } else {
-      kbEl[s.kb].classList.add('is-on'); statusS.textContent=KBN[s.kb]+' → '+names(s.out);
-      await sleep(350); await travel(kbW[s.kb],false,DUR);
+      kbEl[s.kb].classList.add('is-on','is-updated'); await sleep(400);
+      await travel(kbW[s.kb],false,DUR);
       await Promise.all(s.out.map(function(t){ return travel(teamW[t],false,DUR); }));
       s.out.forEach(function(t){ setTeam(t,true,s.ev[t]); });
     }
-    await sleep(1900); reset(); await sleep(350);
+    await sleep(2000); reset(); await sleep(350);
   }
   async function loop(){ if(running) return; running=true; while(visible){ await play(S[i++%S.length]); } running=false; }
   if('IntersectionObserver' in window){
