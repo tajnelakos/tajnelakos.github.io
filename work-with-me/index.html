@@ -672,14 +672,14 @@
   }
   function names(arr){ return arr.map(function(t){return NAMES[t];}).join(' + '); }
   var S=[
-    {label:'Competitor cut prices', sub:'Found in the competitor analysis', kb:'comp', out:['sales','marketing'], ev:{sales:'Battlecard updated',marketing:'Check the comparison page'}},
+    {label:'Competitor cut prices', sub:'Found in the competitor analysis', kb:'comp', out:['sales','marketing'], ev:{sales:'Battlecard updated',marketing:'Comparison page to review'}},
     {label:'New pricing approved', sub:'Marketing → Product and pricing', team:'marketing', kb:'price', out:['sales','cs'], ev:{marketing:'Shared the new pricing',sales:'New prices in every deck',cs:'Talking points for renewals'}},
     {label:'Rep needs a proposal today', sub:'Positioning + Pricing + Brand → Sales', pull:'sales', kbs:['pos','price','brand'], ev:{sales:'Needs a proposal today'}, done:'On-brand proposal, current prices'},
-    {label:'New logo and brand', sub:'Marketing → Brand and design system', team:'marketing', kb:'brand', out:['sales','cs'], ev:{marketing:'Shared the new brand',sales:'Decks and one-pagers on the new brand',cs:'QBR template updated'}},
-    {label:'Deal closed', sub:'Sales → Customers', team:'sales', kb:'cust', out:['cs'], ev:{sales:'Closed a new customer',cs:'Handoff brief ready'}},
+    {label:'New logo and designs', sub:'Marketing → Brand and design system', team:'marketing', kb:'brand', out:['sales','cs'], ev:{marketing:'Shared the new designs',sales:'Decks and one-pagers in the new design',cs:'QBR template updated'}},
+    {label:'Deal closed', sub:'Sales → Customers', team:'sales', kb:'cust', out:['cs'], ev:{sales:'Closed a new deal',cs:'Handoff brief ready'}},
     {label:'New product launch', sub:'Marketing → Positioning', team:'marketing', kb:'pos', out:['sales','cs'], ev:{marketing:'Launched a new product',sales:'Talk track and one-pager',cs:'What to tell customers'}},
     {label:'Deal lost on price', sub:'Sales → Win/loss', team:'sales', kb:'wl', out:['marketing'], ev:{sales:'Lost a deal on price',marketing:'Messaging to adjust'}},
-    {label:'Customer at risk', sub:'Customer success → Win/loss', team:'cs', kb:'wl', out:['marketing','sales'], ev:{cs:'Flagged a customer at risk',marketing:'Why customers leave',sales:'Why customers leave'}}
+    {label:'Customer at risk', sub:'CS → Win/loss', team:'cs', kb:'wl', out:['marketing','sales'], ev:{cs:'Flagged a customer at risk',marketing:'Why customers leave',sales:'Why customers leave'}}
   ];
   var defaults={}; Object.keys(teamEl).forEach(function(t){ defaults[t]=teamEl[t].querySelector('span').textContent; });
   function setTeam(t,on,txt){ teamEl[t].classList.toggle('is-on',on); teamEl[t].querySelector('span').textContent= on&&txt ? txt : defaults[t]; }
