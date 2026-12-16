@@ -1,8 +1,8 @@
 """The work list on the portfolio front page. Edit the rows here; build-index.py turns them into HTML.
 Each row: title, line (one sentence), stat, stat_note, note (shown when opened),
 shots (names of files in src/shots, or full URLs, shown as a gallery), links, and optional open / video / tall."""
-P = "https://akostajnel.com/akos-tajnel-claude-assets/"   # Seekridge assets, served from the Seekridge repo
-G = "https://github.com/tajnelakos/akos-tajnel-claude-assets"
+P = "https://akostajnel.com/pmm-ai-workflows/"   # Seekridge assets, served from the Seekridge repo
+G = "https://github.com/tajnelakos/pmm-ai-workflows"
 PH = "https://akostajnel.com/ph-work/"            # PriceHubble work, served from the ph-work repo
 
 GROUPS = [

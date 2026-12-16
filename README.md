@@ -6,7 +6,7 @@ The work it shows lives in two other repos, served under the same domain:
 
 | Repo | Served at | What it holds |
 |---|---|---|
-| [akos-tajnel-claude-assets](https://github.com/tajnelakos/akos-tajnel-claude-assets) | `akostajnel.com/akos-tajnel-claude-assets/` | The Seekridge work: Claude skills, design systems and the assets built with them |
+| [pmm-ai-workflows](https://github.com/tajnelakos/pmm-ai-workflows) | `akostajnel.com/pmm-ai-workflows/` | The Seekridge work: Claude skills, design systems and the assets built with them |
 | [ph-work](https://github.com/tajnelakos/ph-work) | `akostajnel.com/ph-work/` | Real work from my role at PriceHubble |
 
 ## How the page is built
@@ -26,7 +26,7 @@ python src/build.py
 Refresh the Seekridge screenshots from a checkout of the Seekridge repo:
 
 ```bash
-SEEKRIDGE=../akos-tajnel-claude-assets python src/make-shots.py [shot names]
+SEEKRIDGE=../pmm-ai-workflows python src/make-shots.py [shot names]
 ```
 
 `launch-process/` is my product launch process as its own page (akostajnel.com/launch-process/), in the same look as the front page. The Seekridge repo keeps a Seekridge-branded version alongside the Claude skill.

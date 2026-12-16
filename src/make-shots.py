@@ -1,12 +1,12 @@
 """Capture the screenshots shown inside the portfolio dropdowns.
 Each shot scrolls a page so an anchor text sits near the top, then captures the viewport.
-Run from this repo's root, pointing SEEKRIDGE at a checkout of tajnelakos/akos-tajnel-claude-assets:
-  SEEKRIDGE=../akos-tajnel-claude-assets python src/make-shots.py [shot names]"""
+Run from this repo's root, pointing SEEKRIDGE at a checkout of tajnelakos/pmm-ai-workflows:
+  SEEKRIDGE=../pmm-ai-workflows python src/make-shots.py [shot names]"""
 import pathlib
 from playwright.sync_api import sync_playwright
 from PIL import Image
 import os
-ROOT = pathlib.Path(os.environ.get("SEEKRIDGE", "../akos-tajnel-claude-assets")).resolve()
+ROOT = pathlib.Path(os.environ.get("SEEKRIDGE", "../pmm-ai-workflows")).resolve()
 OUT = pathlib.Path(__file__).resolve().parent / "shots"
 SITE = pathlib.Path(__file__).resolve().parent.parent
 # name: (page, anchor text or None for the top, viewport width, viewport height)
