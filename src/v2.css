@@ -321,6 +321,4 @@ p { margin: 0; }
 }
 @media (prefers-reduced-motion: reduce) { .flow__lines .hot { transition: none; } }
 
-.flow__open { color: var(--accent); text-decoration: underline; text-decoration-color: rgba(194,65,12,.35); text-underline-offset: 3px; }
-.flow__open:hover { text-decoration-color: var(--accent); }
 .flow__kb li { padding: 7px 12px; }
