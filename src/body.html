@@ -84,18 +84,18 @@
       <p class="kicker">How I use AI</p>
       <h2>Repeatable workflows, not one-off prompts</h2>
       <p class="sec__intro">Product marketing should run on systems, not on assets rebuilt by hand every time. Most of the work above comes from workflows I set up in Claude. Each one is a skill, a set of written instructions that reads the knowledge base first and then does its job well.</p>
-      <div class="flow rv" id="flow" data-sc='[{"t": "A competitor launches a new feature", "s": "Competitor news → Competitors", "k": ["cmp"], "u": "cmp", "o": {"sales": "Battlecard updated", "mkt": "Comparison page to review"}}, {"t": "Win/loss finds a new strength", "s": "Buyer interviews → Positioning", "k": ["wl", "pos"], "u": "pos", "o": {"mkt": "Homepage copy refreshed", "prod": "A strength to build on"}}, {"t": "New product launch", "s": "Launch brief → Messaging", "k": ["msg", "per", "brd"], "u": "msg", "o": {"mkt": "Landing page, emails, LinkedIn carousel", "sales": "Launch deck and one-pager", "cs": "What to tell customers"}}, {"t": "New persona research", "s": "Interviews → Personas", "k": ["per", "msg"], "u": "per", "o": {"mkt": "Campaign brief and ads", "sales": "Talk track for the new persona"}}, {"t": "New pricing approved", "s": "Product → Pricing and packaging", "k": ["prc"], "u": "prc", "o": {"mkt": "Pricing page updated", "sales": "New prices in every deck"}}, {"t": "A webinar to repurpose", "s": "Recording → Messaging and Brand", "k": ["msg", "brd"], "u": "msg", "o": {"mkt": "Blog post, carousel and emails", "sales": "Follow-up email for attendees"}}]'>
+      <div class="flow rv" id="flow" data-sc='[{"t": "A competitor launches a new feature", "s": "Competitor news → Competitors", "k": ["cmp", "pos"], "u": "cmp", "o": {"sales": ["Battlecard updated", "Competitor battlecard"], "mkt": ["Competitor analysis updated", "Competitor analysis"]}}, {"t": "New win/loss data from the CRM", "s": "CRM export → Won and lost deals", "k": ["wl", "pos"], "u": "wl", "o": {"mkt": ["Win/loss analysis updated", "Win/loss analysis"], "sales": ["New objections in the battlecards", "Competitor battlecard"], "prod": "A strength to build on"}}, {"t": "A new feature launches", "s": "Launch brief → Messaging", "k": ["msg", "per", "brd"], "u": "msg", "o": {"mkt": ["LinkedIn carousel", "LinkedIn carousels"], "sales": ["Pitch deck and one-pager", "Product pitch deck"], "cs": "What to tell customers"}}, {"t": "New pricing and packaging", "s": "Product → Pricing and packaging", "k": ["prc", "msg"], "u": "prc", "o": {"sales": ["Sales slides updated", "Product pitch deck"], "mkt": "Pricing page updated"}}, {"t": "A new brand design", "s": "Rebrand → Brand and design", "k": ["brd", "msg"], "u": ["brd"], "o": {"mkt": ["Design systems updated", "Brand design systems"], "sales": ["Decks in the new look", "Product pitch deck"], "cs": "Templates and onboarding refreshed"}}, {"t": "Feature adoption numbers are in", "s": "Product analytics → Product usage", "k": ["use", "per", "msg"], "u": "use", "o": {"mkt": "Feature adoption analysis", "prod": "Where adoption stalls", "cs": "Who to nudge next"}}]'>
         <svg class="flow__lines" aria-hidden="true"></svg>
-        <div class="flow__col flow__kb"><p class="flow__h">Knowledge base</p><ul><li data-k="pos"><span>Positioning</span><em>Updated</em></li><li data-k="per"><span>Personas</span><em>Updated</em></li><li data-k="msg"><span>Messaging</span><em>Updated</em></li><li data-k="cmp"><span>Competitors</span><em>Updated</em></li><li data-k="prc"><span>Pricing and packaging</span><em>Updated</em></li><li data-k="brd"><span>Brand and design</span><em>Updated</em></li><li data-k="wl"><span>Won and lost deals</span><em>Updated</em></li></ul></div>
-        <div class="flow__mid"><div class="flow__core"><b>My AI workflows</b><span>Claude skills</span></div><p class="flow__case" aria-live="off"><b></b><span></span></p></div>
+        <div class="flow__col flow__kb"><p class="flow__h">Knowledge base</p><ul><li data-k="pos"><span>Positioning</span><em>Updated</em></li><li data-k="per"><span>Personas</span><em>Updated</em></li><li data-k="msg"><span>Messaging</span><em>Updated</em></li><li data-k="cmp"><span>Competitors</span><em>Updated</em></li><li data-k="prc"><span>Pricing and packaging</span><em>Updated</em></li><li data-k="use"><span>Product usage</span><em>Updated</em></li><li data-k="brd"><span>Brand and design</span><em>Updated</em></li><li data-k="wl"><span>Won and lost deals</span><em>Updated</em></li></ul></div>
+        <div class="flow__mid"><div class="flow__core"><b>My AI workflows</b><span>AI skills</span></div><p class="flow__case" aria-live="off"><b></b><span></span></p></div>
         <div class="flow__rev"><div class="flow__ring"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>Reviewed<br>by me</span></div></div>
         <div class="flow__col flow__teams"><p class="flow__h">Who gets it</p><ul><li data-t="sales"><b>Sales enablement</b><span data-d="Battlecards, decks, one-pagers">Battlecards, decks, one-pagers</span></li><li data-t="mkt"><b>Marketing</b><span data-d="Website, content, campaigns">Website, content, campaigns</span></li><li data-t="prod"><b>Product</b><span data-d="Roadmap input, launches">Roadmap input, launches</span></li><li data-t="cs"><b>Customer success</b><span data-d="Onboarding, renewals">Onboarding, renewals</span></li></ul></div>
-        <ul class="sr-only"><li>A competitor launches a new feature: Battlecard updated, Comparison page to review.</li><li>Win/loss finds a new strength: Homepage copy refreshed, A strength to build on.</li><li>New product launch: Landing page, emails, LinkedIn carousel, Launch deck and one-pager, What to tell customers.</li><li>New persona research: Campaign brief and ads, Talk track for the new persona.</li><li>New pricing approved: Pricing page updated, New prices in every deck.</li><li>A webinar to repurpose: Blog post, carousel and emails, Follow-up email for attendees.</li></ul>
+        <ul class="sr-only"><li>A competitor launches a new feature: Battlecard updated, Competitor analysis updated.</li><li>New win/loss data from the CRM: Win/loss analysis updated, New objections in the battlecards, A strength to build on.</li><li>A new feature launches: LinkedIn carousel, Pitch deck and one-pager, What to tell customers.</li><li>New pricing and packaging: Sales slides updated, Pricing page updated.</li><li>A new brand design: Design systems updated, Decks in the new look, Templates and onboarding refreshed.</li><li>Feature adoption numbers are in: Feature adoption analysis, Where adoption stalls, Who to nudge next.</li></ul>
       </div>
 
       <h3 class="loops-h">Loops that keep it current</h3>
       <div class="loops">
-        <div class="loop ui-card rv"><h4>The competitor analysis loop</h4><ol><li>Every 2 months</li><li>Research per region</li><li>Competitor analysis and battlecards updated</li></ol><p>Each round of research updates both the competitor analysis and the battlecards.</p></div>
+        <div class="loop ui-card rv"><h4>The competitor analysis loop</h4><ol><li>Every month</li><li>Research per region</li><li>Competitor analysis and battlecards updated</li></ol><p>Each round of research updates both the competitor analysis and the battlecards.</p></div>
         <div class="loop ui-card rv"><h4>The win/loss analysis loop</h4><ol><li>Every quarter</li><li>CRM data, call transcripts and buyer interviews</li><li>Win/loss report and battlecards refresh</li></ol><p>What buyers say, and why deals close, goes straight back into the battlecards.</p></div>
         <div class="loop ui-card rv"><h4>The monthly check</h4><ol><li>Outdated check runs on the 1st</li><li>Finds a new strength buyers named in win/loss interviews</li><li>Positioning doc updated</li></ol><p>It keeps the core documents in line with findings from the newest analyses.</p></div>
       </div>
@@ -289,7 +289,8 @@ var PROJECTS = {PROJECTS};
   [].forEach.call(f.querySelectorAll('[data-t]'), function (el) { tm[el.getAttribute('data-t')] = el; });
   var caseB = f.querySelector('.flow__case b'), caseS = f.querySelector('.flow__case span');
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var i = 0, timers = [], running = false, paths = [];
+  var i = 0, timers = [], running = false, paths = [], hover = false;
+  f.addEventListener('mouseenter', function () { hover = true; }); f.addEventListener('mouseleave', function () { hover = false; });
 
   function box(el) { var r = el.getBoundingClientRect(), o = f.getBoundingClientRect(); return { l: r.left - o.left, r: r.right - o.left, t: r.top - o.top, b: r.bottom - o.top, cx: (r.left + r.right) / 2 - o.left, cy: (r.top + r.bottom) / 2 - o.top }; }
   function stacked() { return f.offsetWidth < 760; }
@@ -325,13 +326,20 @@ var PROJECTS = {PROJECTS};
     clear(); var s = SC[n];
     caseB.textContent = s.t; caseS.textContent = s.s;
     s.k.forEach(function (k) { kb[k].classList.add('is-on'); });
-    kb[s.u].classList.add('is-upd');
+    [].concat(s.u).forEach(function (k) { kb[k].classList.add('is-upd'); });
     at(150, function () { s.k.forEach(function (k) { hot(k, true); }); });
     at(950, function () { core.classList.add('is-on'); f.querySelector('.flow__case').classList.add('is-on'); hot('_mid', true); });
     at(1750, function () { ring.classList.add('is-on'); Object.keys(s.o).forEach(function (k) { hot('t:' + k, true); }); });
-    at(2550, function () { Object.keys(s.o).forEach(function (k) { tm[k].classList.add('is-on'); tm[k].querySelector('span').textContent = s.o[k]; }); });
-    if (!reduce) at(6200, function () { i = (i + 1) % SC.length; play(i); });
+    at(2550, function () { Object.keys(s.o).forEach(function (k) { var o = s.o[k], sp = tm[k].querySelector('span'); tm[k].classList.add('is-on');
+        if (typeof o === 'string') { sp.textContent = o; return; }
+        sp.textContent = ''; var a = document.createElement('a'); a.href = '#work'; a.className = 'flow__open'; a.textContent = o[0] + ' →'; a.setAttribute('data-card', o[1]); sp.appendChild(a); }); });
+    if (!reduce) at(6200, function next() { if (hover) { timers.push(setTimeout(next, 800)); return; } i = (i + 1) % SC.length; play(i); });
   }
+  f.addEventListener('click', function (e) {
+    var a = e.target.closest('.flow__open'); if (!a) return;
+    var c = document.querySelector('.card[aria-label^="Open ' + a.getAttribute('data-card') + '"]'); if (!c) return;
+    e.preventDefault(); c.scrollIntoView({ behavior: 'smooth', block: 'center' }); setTimeout(function () { c.click(); }, 450);
+  });
   draw();
   var rt; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { draw(); play(i); }, 150); });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { draw(); if (running) play(i); });
