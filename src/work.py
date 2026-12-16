@@ -31,7 +31,7 @@ GROUPS = [
   ]),
   ("03", "Competitive intelligence", "Competitor tracking and battlecards", [
     dict(title="Competitor analysis", line="The setup I run in my current role, rebuilt for three regions and researched in Claude.",
-         stat="13 rivals", stat_note="3 regions, every 2 months",
+         stat="13 rivals", stat_note="3 regions, every month",
          note="Researched region by region in Claude. Every item is dated and sourced, with no opinions.",
          shots=[("competitors-1", "Competitor analyses: three regions"), ("competitors-2", "The latest edition, per region")],
          links=[("Open the full page ↗", P + "sales-tools/competitor-monitoring/competitor-analyses.html")]),
